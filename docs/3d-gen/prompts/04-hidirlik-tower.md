@@ -2,7 +2,7 @@
 
 ```text
 ASSET:
-hidirlik-tower.glb — Quick route finale and Photo route golden-hour landmark. Antalya Kaleiçi'ndeki present-day Hıdırlık Kulesi'ni mobile-ready glTF 2.0 heritage diorama olarak üret. Hikâye kare podyum ile merkezdeki yuvarlak tamburun ağır ve kompakt silüeti, doğu girişi ve faskes bölgesi, sonradan savunma sistemine katılmayı anlatan sınırlı duvar/zemin bağlamı üzerinden okunacak. Premium stylized heritage realism, temiz seçici bevel'lar ve ölçülü taş yaşlanması kullan. Deniz, gökyüzü ve golden-hour ışığı uygulama tarafından render edilecek; GLB'ye background veya baked light ekleme.
+hidirlik-tower.glb — Quick route finale and Photo route golden-hour landmark. Antalya Kaleiçi'ndeki present-day Hıdırlık Kulesi'ni mobile-ready glTF 2.0 heritage diorama olarak üret. Hikâye kare podyum ile merkezdeki yuvarlak tamburun ağır ve kompakt silüeti, northeast facade ve faskes bölgesi, sonradan savunma sistemine katılmayı anlatan sınırlı duvar/zemin bağlamı üzerinden okunacak. Premium stylized heritage realism, temiz seçici bevel'lar ve ölçülü taş yaşlanması kullan. Deniz, gökyüzü ve golden-hour ışığı uygulama tarafından render edilecek; GLB'ye background veya baked light ekleme.
 
 REFERANSLAR:
 1. ref-01-hidirlik-front.jpg
