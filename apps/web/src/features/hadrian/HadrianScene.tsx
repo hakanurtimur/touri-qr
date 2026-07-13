@@ -22,12 +22,13 @@ interface HadrianSceneProps {
 
 export function HadrianScene(props: HadrianSceneProps) {
   const [focusTargets, setFocusTargets] = useState<Partial<Record<StoryKey, Vec3>>>({});
+  const { onReady } = props;
   const handleReady = useCallback(
     ({ availableStories, focusTargets: targets }: ModelReadyPayload) => {
       setFocusTargets(targets);
-      props.onReady(availableStories);
+      onReady(availableStories);
     },
-    [props.onReady],
+    [onReady],
   );
 
   return (
