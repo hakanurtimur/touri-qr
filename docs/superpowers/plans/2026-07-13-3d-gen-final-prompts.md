@@ -646,11 +646,12 @@ Expected: four unit tests PASS and six prompt PASS lines.
 - [ ] **Step 3: Run content hygiene checks**
 
 ```bash
-rg -n "TBD|TODO|FIXME|ANIM_DOOR|ANIM_WHEEL|SLOT_LED|\.001" docs/3d-gen scripts/3d-gen
+rg -n "TBD|TODO|FIXME" docs/3d-gen
+rg -n "ANIM_DOOR|ANIM_WHEEL|SLOT_LED|\.001" docs/3d-gen scripts/3d-gen
 git diff --check
 ```
 
-Expected: `rg` prints no matches; `git diff --check` prints no output.
+Expected: both `rg` commands print no matches; `git diff --check` prints no output. The unresolved-marker scan intentionally targets generated documentation only because the validator source contains the marker vocabulary it detects.
 
 - [ ] **Step 4: Perform the semantic cross-check**
 
