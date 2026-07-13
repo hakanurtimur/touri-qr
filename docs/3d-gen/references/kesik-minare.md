@@ -8,7 +8,7 @@ The Antalya Governor's Office records that the 4.5-year restoration was complete
 
 Do not combine this set with the truncated historic minaret, open ruin, missing roof, scaffolding, or any pre-restoration facade state. In particular, photographs in the Commons category `Kesik Minare building before restoration`, the 2007-2018 ruin series, the 2015 J22 series, and every view with a visibly truncated shaft were rejected. Two February 2022 Commons photographs were also excluded because they pre-date the official 1 March 2022 completion date, even though their visible cap appears substantially complete.
 
-All five selected photographs permit reuse. Reference 1 is `CC BY 4.0`; references 2-5 are `CC BY-SA 4.0`. Reuse must credit the named creator, link the applicable Commons file-description page and license, and indicate modifications. Adaptations of references 2-5 must also satisfy ShareAlike.
+All five selected photographs permit reuse. References 1-4 are `CC BY-SA 4.0`; reference 5 is `CC BY 4.0`. Reuse must credit the named creator, link the applicable Commons file-description page and license, and indicate modifications. Adaptations of references 1-4 must also satisfy ShareAlike.
 
 ## Reference manifest
 
