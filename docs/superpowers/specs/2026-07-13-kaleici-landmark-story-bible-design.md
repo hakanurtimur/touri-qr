@@ -108,6 +108,31 @@ The palette guides stylization; it must not overwrite landmark-specific referenc
 
 Meshopt or Draco may be applied after visual approval. Optimization must not rename nodes or break hotspot transforms.
 
+### 4.6 Structured 3D Gen handoff
+
+The narrative prompt alone is not a production prompt. Before an asset is sent to 3D Gen, it must be converted into the structured handoff schema in Section 11.
+
+Every handoff must include:
+
+- five approved visual references covering silhouette, front detail, side depth, material/color, and present-day condition;
+- a measurement strategy using verified dimensions, reference-calibrated dimensions, or a deliberately chosen vignette envelope;
+- an explicit list of parts that must be preserved exactly;
+- an explicit list of details that may be simplified or stylized;
+- the complete root, mesh, hotspot, focus, material, and optional pivot hierarchy;
+- real animation requirements only; generic door, wheel, LED, or vehicle mechanics must never be copied into a static landmark brief;
+- Three.js export and runtime ownership rules;
+- optimization targets and approval gates.
+
+Dimension values have three allowed statuses:
+
+1. `VERIFIED`: supported by a cited survey or official inventory;
+2. `REFERENCE_CALIBRATED`: derived from approved multi-view references using a verified anchor dimension;
+3. `VIGNETTE_TARGET`: a deliberately bounded scene envelope that does not claim to be the full real site.
+
+Unknown dimensions must never be presented as measured facts. A reference-calibrated asset cannot be exported until the approved blockout contains a recorded numeric bounding box.
+
+Blender authoring uses Z-up and `1 Blender Unit = 1 meter`. Standard glTF export performs the coordinate conversion for Three.js. The artist or generator must not manually rotate the root to imitate Three.js Y-up.
+
 ## 5. Story and interaction grammar
 
 Every stop contains four narrative layers:
@@ -488,7 +513,7 @@ Just after sunset, use reflections on the water and the repeating rhythm of mast
 | `natural_cove` | `mesh_harbor_basin`, `mesh_cliff_edges` | `hotspot_natural_cove`, `focus_natural_cove` | The sheltered semicircular form enabled the harbor. |
 | `breakwaters` | `mesh_breakwater_left`, `mesh_breakwater_right`, `mesh_wall_fragments` | `hotspot_breakwaters`, `focus_breakwaters` | Present structures follow a much older maritime edge. |
 | `historic_entrance` | no reconstructed tower mesh | `hotspot_historic_entrance`, `focus_historic_entrance` | Towers and a chain once controlled the harbor entrance. |
-| `living_marina` | `mesh_docks`, `mesh_boat_01`, `mesh_boat_02`, `mesh_masts` | `hotspot_living_marina`, `focus_living_marina` | The harbor's function continues in a modern tourism setting. |
+| `living_marina` | `mesh_docks`, `pivot_boat_01_bob > mesh_boat_01`, `pivot_boat_02_bob > mesh_boat_02`, `mesh_masts` | `hotspot_living_marina`, `focus_living_marina` | The harbor's function continues in a modern tourism setting. |
 
 ### Hotspot microcopy
 
@@ -581,5 +606,232 @@ Primary factual sources for this MVP are:
 - [Antalya Provincial Directorate of Culture and Tourism - Kaleiçi](https://antalya.ktb.gov.tr/TR-67575/kaleici.html)
 - [Antalya Provincial Directorate of Culture and Tourism - Faith Tourism](https://antalya.ktb.gov.tr/TR-68451/inanc-turizmi.html)
 - [Muratpaşa Municipality-branded Kaleiçi map](https://kaleicioldtown.com/Uploads/turkishMap.pdf)
+- [Akdeniz University survey thesis - Hıdırlık Tower](https://avesis.akdeniz.edu.tr/yonetilen-tez/92bee2f0-71b2-4b2b-898d-cf84c6c23d01/hidirlik-kulesi-antalyada-bir-anit-mezar-arkeolojisi-rolove-restitusyon-restorasyon-projeleri)
+- [Istanbul University thesis source - Hadrian's Gate height anchor](https://nek.istanbul.edu.tr/ekos/TEZ/24525.pdf)
 
 When sources disagree, copy uses cautious wording such as "is thought to have been" and avoids precise claims that are not necessary for the experience. Model production follows approved current photographs for visible form; narrative sources do not authorize speculative reconstruction.
+
+## 11. Mandatory 3D Gen prompt schema
+
+Every asset request sent to 3D Gen must use this structure. Values come from the landmark brief and the asset-specific requirements in Section 12.
+
+```text
+ASSET:
+[Asset name, route role, and story purpose]
+
+REFERANSLAR:
+1. Ana form ve silüet: [attached current reference]
+2. Ön yüz detayları: [attached current reference]
+3. Yan profil ve kalınlık: [attached current reference]
+4. Malzeme ve renk: [attached close reference]
+5. Açık/kapalı veya güncel durum: [attached current-condition reference]
+
+ÖLÇÜ:
+Durum: VERIFIED / REFERENCE_CALIBRATED / VIGNETTE_TARGET
+Genişlik:
+Derinlik:
+Yükseklik:
+Doğrulanmış anchor:
+1 Blender Unit = 1 metre
+Blender Z-up kullanılacak; root Three.js için elle döndürülmeyecek.
+
+BİREBİR KORU:
+- [recognizable silhouette]
+- [story-critical architectural part]
+- [story-critical material/color relationship]
+
+DEĞİŞTİRİLEBİLİR:
+- [non-story micro detail that may be simplified]
+- [environment detail that may be reduced]
+
+MODÜLER PARÇALAR:
+- <asset_id>_root
+- mesh_<story_part>
+- hotspot_<story_key> (Empty)
+- focus_<story_key> (Empty)
+- pivot_<part>_<motion> only when a real runtime motion is required
+- optional_<detail> only when explicitly approved
+
+HAREKETLER:
+- Landmark varsayılan olarak statik olacak.
+- GLB içine keyframe animasyon ekleme.
+- Varsa runtime hareketini ve local ekseni açıkça yaz.
+- Hareketli mesh ilgili pivotun child'ı olacak.
+
+MATERYALLER:
+- Her materyalin adı, ana rengi, metallic ve roughness hedefi yazılacak.
+- Stone/brick metallic = 0.
+- Şeffaflık yalnızca zorunluysa kullanılacak.
+- Hotspot rengi veya glow GLB materyali olmayacak; uygulama render edecek.
+
+THREE.JS KURALLARI:
+- Blender Light, kamera, floor veya background ekleme.
+- hotspot_* ve focus_* noktalarını Empty node olarak oluştur.
+- Pivotlar gerçek hareket ekseninde ve local transform ile çalışacak.
+- Tüm hareketli parçalar ilgili pivotun child'ı olacak.
+- Root world origin'de olacak; scale 1/1/1, rotation 0/0/0 ve transformlar temiz olacak.
+- Uygulamanın değiştireceği proxy materyalleri açıkça isimlendir.
+- Anlamlı mesh ve material isimleri kullan; .001 benzeri suffix bırakma.
+
+OPTİMİZASYON:
+- Hedef maksimum triangle: [asset budget]
+- Texture çözünürlüğü: [1K/2K]
+- Tekrar eden parçaları modüler veya instance-friendly tut.
+- Görünmeyen iç geometri oluşturma.
+- Küçük detayları normal/roughness dokusuna taşı.
+
+EXPORT:
+- glTF 2.0 binary GLB
+- Texture'lar embedded
+- Kamera, ışık, floor ve background yok
+- Node ve material isimlerini koru
+- Ben "hazır" demeden export alma
+
+ONAY KAPILARI:
+1. Referans kilidi
+2. Ölçülü blockout ve bounding box
+3. Modüler parça ve node hiyerarşisi
+4. Materyal görünümü
+5. GLB export
+
+KESİNLİKLE YAPMA:
+- Havada duran çizgi veya desteksiz dekorasyon
+- Referansta olmayan tarihsel rekonstrüksiyon
+- Tüm yapıyı tek parça mesh yapma
+- Gereksiz wireframe veya aşırı küçük geometri
+- Görünmeyen iç mekân üretme
+- Story Bible'da karşılığı olmayan hotspot veya hareket ekleme
+- Root'u Three.js Y-up için elle 90 derece çevirme
+```
+
+The words inside square brackets describe the category of value required. They are replaced by the approved asset data when a production request is created; they are not permission for 3D Gen to improvise.
+
+## 12. Asset-specific 3D Gen requirements
+
+### 12.1 `hadrian-gate.glb`
+
+**Asset role:** hero model and the common threshold for all three routes.
+
+**Reference pack:** current full-front view, front ornament/column close-up, three-quarter side showing passage depth, warm stone material close-up, and current open-passage condition. The attached images must all represent the same current restoration state.
+
+**Dimensions:** `REFERENCE_CALIBRATED`. Use the published approximate height of 8 m as the vertical anchor; derive width and depth from approved multi-view references and record the final numeric bounding box at blockout approval. [Istanbul University thesis source](https://nek.istanbul.edu.tr/ekos/TEZ/24525.pdf)
+
+**Preserve exactly:** three-arch rhythm; column spacing; passage depth; two framing towers; relationship between arch openings and upper stone mass.
+
+**May simplify:** micro chips and stains; unseen rear wall detail; tiny carved ornament that does not affect the front silhouette.
+
+**Required hierarchy:** all nodes in the Hadrian story map, with arches kept separate and columns grouped by front/back facade. No moving parts.
+
+**Materials:** warm stone `#C8AC7E`, metallic `0`, roughness `0.72-0.88`; deep crevice stone `#6F6255`, metallic `0`, roughness `0.85`. No transparent material.
+
+**Optimization:** maximum 150k triangles; 2K hero atlas allowed; maximum six materials.
+
+**Open/closed state:** passages visibly open; no gate leaf, door pivot, or invented closing mechanism.
+
+### 12.2 `hesapci-street.glb`
+
+**Asset role:** reusable atmosphere vignette and visual transition between landmarks.
+
+**Reference pack:** approved Hesapçı/Kaleiçi street hero view, facade close-up, street side-depth reference, stone/timber/roof material sheet, and a current unobstructed daytime street condition.
+
+**Dimensions:** `VIGNETTE_TARGET`. Envelope: 24 m width, 18 m depth, 12 m maximum height. This is a bounded storytelling scene, not a claim about the full real street.
+
+**Preserve exactly:** clear curving walking line; two or three house rhythm; warm lower masonry; projecting upper floors; terracotta roof silhouette.
+
+**May simplify:** number of windows; courtyard depth; plants, pots, and lamps; unseen rear faces of houses.
+
+**Required hierarchy:** street base, paving, each house, timber upper volume, bay windows, balconies, roofs, and all story hotspot/focus nodes. No moving doors or shutters in P0.
+
+**Materials:** paving stone `#9A8873`, roughness `0.9`; warm plaster/stone `#C8AC7E`, roughness `0.8`; timber `#5A3C2A`, roughness `0.78`; terracotta `#A9573F`, roughness `0.82`; window glass uses opaque dark reflection, not alpha blending.
+
+**Optimization:** maximum 60k triangles; 1K atlas; maximum four materials.
+
+**Open/closed state:** exterior street only; interiors remain closed and are not modeled.
+
+### 12.3 `kesik-minare.glb`
+
+**Asset role:** the history route's main multi-period storytelling asset.
+
+**Reference pack:** current post-restoration full exterior, main facade/arched openings, three-quarter profile including the minaret, stone-layer close-up, and current restored roof/minaret condition. Pre-restoration and post-restoration images must never be mixed in one form brief.
+
+**Dimensions:** `REFERENCE_CALIBRATED`. Overall width, depth, and height must be derived from one approved current-condition reference set or a measured drawing. The numeric bounding box is mandatory at blockout approval; no guessed dimensions may enter the final prompt.
+
+**Preserve exactly:** present-day silhouette; minaret relationship to the main mass; arched openings; visible masonry transitions; courtyard edge used by the story.
+
+**May simplify:** number of individual stones; unseen roof surfaces; minor courtyard objects; non-story interior structure.
+
+**Required hierarchy:** main mass, masonry layer mesh, arched openings, minaret shaft/balcony/cap, courtyard, display stones, and all story hotspot/focus nodes. No doors, worship animation, or historical-state morph.
+
+**Materials:** main limestone `#BFA57D`, metallic `0`, roughness `0.82`; darker aged stone `#786A5B`, metallic `0`, roughness `0.9`; roof/wood accents reference-matched.
+
+**Optimization:** maximum 80k triangles; 2K only if the masonry atlas remains legible, otherwise 1K; maximum four materials.
+
+**Open/closed state:** exterior-only model; visitor access and interior state are outside GLB scope.
+
+### 12.4 `hidirlik-tower.glb`
+
+**Asset role:** Quick route finale and Photo route golden-hour landmark.
+
+**Reference pack:** current sea-facing hero view, entrance/fasces detail, side profile showing square-to-circular transition, weathered stone close-up, and current exterior condition.
+
+**Dimensions:** `VERIFIED` for the principal plan anchors: lower podium approximately 17.20 x 17.30 m and upper circular drum approximately 7.95 m in diameter. Overall height remains `REFERENCE_CALIBRATED` from the same approved reference set and must be recorded at blockout approval. [Akdeniz University survey thesis](https://avesis.akdeniz.edu.tr/yonetilen-tez/92bee2f0-71b2-4b2b-898d-cf84c6c23d01/hidirlik-kulesi-antalyada-bir-anit-mezar-arkeolojisi-rolove-restitusyon-restorasyon-projeleri)
+
+**Preserve exactly:** square podium; centered circular drum; entrance orientation; fasces relief zone; heavy, compact silhouette.
+
+**May simplify:** individual stone count; vegetation in joints; unseen interior corridor; surrounding archaeological detail outside the story frame.
+
+**Required hierarchy:** square podium, circular drum, entrance, entrance corridor hint, fasces relief mesh, restrained wall fragments, ground edge, and all story hotspot/focus nodes. Static asset; no rotating tower or opening door.
+
+**Materials:** weathered limestone `#A98F6D`, metallic `0`, roughness `0.88`; deep joint tone `#62564A`, metallic `0`, roughness `0.95`.
+
+**Optimization:** maximum 80k triangles; 1K material set with optional 2K normal map; maximum four materials.
+
+**Open/closed state:** exterior-only; no explorable interior.
+
+### 12.5 `yivli-minaret.glb`
+
+**Asset role:** History and Culture route finale and Seljuk visual signature.
+
+**Reference pack:** full-height current hero view, fluted-shaft close-up, side profile and base transition, brick/turquoise tile material close-up, and current balcony/cap condition.
+
+**Dimensions:** `VERIFIED` height anchor of 38 m. Base width and depth are `REFERENCE_CALIBRATED` from the approved current references; the numeric blockout bounding box is mandatory before export. [Antalya Metropolitan Municipality inventory](https://www.antalya.bel.tr/tr/kaleici)
+
+**Preserve exactly:** tall slender silhouette; vertical flute count and rhythm as seen in references; square base transition; restrained blue/turquoise tile placement; balcony and cap proportions.
+
+**May simplify:** individual brick geometry; tiny balcony ornament; unseen stair interior; surrounding complex beyond a minimal base cue.
+
+**Required hierarchy:** stone base, fluted shaft, tile accents, balcony, upper shaft, conical cap, and all story hotspot/focus nodes. No internal stair geometry or moving parts.
+
+**Materials:** brick `#A9573F`, metallic `0`, roughness `0.78`; stone base `#9B866B`, metallic `0`, roughness `0.86`; tile accent `#2E8B8B`, metallic `0`, roughness `0.48`.
+
+**Optimization:** maximum 80k triangles; 2K vertical atlas allowed; maximum four materials. Flutes must be geometry; individual bricks should be normal/roughness detail.
+
+**Open/closed state:** exterior-only; balcony and stair access are not modeled.
+
+### 12.6 `old-marina.glb`
+
+**Asset role:** Photo and Sunset route finale and living-harbor vignette.
+
+**Reference pack:** elevated current harbor view, breakwater detail, side/depth view of basin and cliff edge, water/wall/boat material sheet, and current open-marina condition.
+
+**Dimensions:** `VIGNETTE_TARGET`. Envelope: 36 m width, 30 m depth, 10 m maximum built height. This is a representative harbor slice, not a scale model of the complete 110 m entrance.
+
+**Preserve exactly:** readable semicircular basin; two-sided entrance; breakwater leading lines; wall-to-water relationship; small-boat rather than luxury-marina character.
+
+**May simplify:** number and type of boats; dock furniture; distant buildings; water geometry density; cliff detail outside the camera frame.
+
+**Required hierarchy:** harbor basin, `mesh_water_proxy`, both breakwaters, wall fragments, docks, `pivot_boat_01_bob > mesh_boat_01`, `pivot_boat_02_bob > mesh_boat_02`, masts, and all story hotspot/focus nodes.
+
+**Runtime motion:** no baked GLB animation. Author each boat pivot at the boat's waterline center in Blender. After loading, the app may apply a subtle Three.js local Y translation for bob, local X rotation for pitch, and local Z rotation for roll. The app replaces `mat_water_proxy` with a runtime water material. Masts remain children of their corresponding boat.
+
+**Materials:** water proxy `#176B87`, metallic `0`, roughness `0.35`, opaque; warm wall stone `#A98F6D`, roughness `0.88`; wood dock/boats `#6A4934`, roughness `0.75`; off-white boat accent `#D8D1C2`, roughness `0.7`.
+
+**Optimization:** maximum 60k triangles; 1K atlas; maximum four materials. Water is one low-density plane; no simulated wave geometry.
+
+**Open/closed state:** open harbor condition; no moving bridge, gate, or reconstructed historical chain.
+
+## 13. Reference and export approval rule
+
+The structured prompt is considered production-ready only when all five references are attached and the dimension status is explicit. 3D Gen may create a blockout before all numeric dimensions are known, but it may not add materials, finalize topology, or export a GLB until the blockout bounding box and node hierarchy are approved.
+
+This rule prevents a visually attractive but unusable single-mesh result and keeps the story, geometry, pivots, and Three.js runtime contract aligned.
