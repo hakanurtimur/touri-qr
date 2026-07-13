@@ -118,7 +118,7 @@ function hasExactFileToken(text, token) {
 
 function nodeIdentifiers(text) {
   const nodePattern =
-    /(?<![\p{L}\p{N}_])((?:(?:mesh|hotspot|focus|pivot|optional)_[\p{L}\p{N}_-]+|[\p{L}\p{N}_-]+_root)(?:\.\d{3})?)(?![\p{L}\p{N}_])/giu;
+    /(?<![\p{L}\p{N}_])((?:(?:mesh|hotspot|focus|pivot|optional)_[\p{L}\p{N}_-]+|[\p{L}\p{N}_-]+_root)(?:\.[\p{L}\p{N}_-]+)*)(?![\p{L}\p{N}_])/giu;
   return [...text.matchAll(nodePattern)].map((match) => match[1]);
 }
 

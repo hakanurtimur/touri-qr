@@ -133,6 +133,17 @@ test("rejects a Blender numeric node suffix", () => {
   );
 });
 
+test("rejects a nonnumeric dot suffix on a required node", () => {
+  const text = validPrompt("01-hadrian-gate.md").replace(
+    "hotspot_triple_arches",
+    "hotspot_triple_arches.bak",
+  );
+  assert.match(
+    validatePrompt(text, "01-hadrian-gate.md").join("\n"),
+    /invalid node identifier: hotspot_triple_arches\.bak/i,
+  );
+});
+
 test("rejects a non-ASCII node identifier", () => {
   const text = validPrompt("01-hadrian-gate.md").replace("mesh_arch_left", "mesh_arch_left\nmesh_kapı");
   assert.match(validatePrompt(text, "01-hadrian-gate.md").join("\n"), /invalid node identifier: mesh_kapı/i);
