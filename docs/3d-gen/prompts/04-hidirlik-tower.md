@@ -13,17 +13,17 @@ REFERANSLAR:
 
 ÖLÇÜ:
 Durum: VERIFIED plan anchors + REFERENCE_CALIBRATED height
-Genişlik: Kareye yakın alt podyumun doğrulanmış bir plan ekseni 17.20 m olacak; kuzeydoğu ana giriş yönünü ve 17.20 x 17.30 m plan ilişkisini survey kaynağına göre koru.
+Genişlik: Kareye yakın alt podyumun doğrulanmış bir plan ekseni 17.20 m olacak; `northeast facade` ana giriş yönünü ve 17.20 x 17.30 m plan ilişkisini survey kaynağına göre koru.
 Derinlik: Kareye yakın alt podyumun diğer doğrulanmış plan ekseni 17.30 m olacak; eksenleri fotoğraf perspektifine bakarak değiştirme veya iki değeri tek kare ölçüye yuvarlama.
-Yükseklik: REFERENCE_CALIBRATED. Beş onaylı görünüşteki podyum, tambur, cornice ve current low parapet oranlarından ortak kalibrasyon yap. Genel yüksekliği şimdi icat etme; metre cinsinden tek sayısal overall-height değerini ölçülü blockout onayında zorunlu olarak kaydet. Bu sayı kaydedilmeden materyal kapısına geçme veya export alma.
-Doğrulanmış anchor: Podyum planı 17.20 x 17.30 m; merkezdeki yuvarlak tambur çapı 7.95 m. Bu üç plan değeri Akdeniz University survey tezinden VERIFIED'dır. Overall height yalnız aynı onaylı referans setinden REFERENCE_CALIBRATED olacak ve blockout gate kaydında sayısal metre değeri bulunacak. Başka boyut, duvar kalınlığı veya yükseklik sayısı icat etme.
+Yükseklik: REFERENCE_CALIBRATED. Yalnız referans 1, 3 ve 5'teki podyum, tambur, cornice ve current low parapet oranlarından ortak kalibrasyon yap; referans 2 ve 4 yüksekliği veya upper silhouette'i hiçbir şekilde etkilemeyecek. Genel yüksekliği şimdi icat etme; metre cinsinden tek sayısal overall-height değerini ölçülü blockout onayında zorunlu olarak kaydet. Bu sayı kaydedilmeden materyal kapısına geçme veya export alma.
+Doğrulanmış anchor: Podyum planı 17.20 x 17.30 m; merkezdeki yuvarlak tambur çapı 7.95 m. Bu üç plan değeri Akdeniz University survey tezinden VERIFIED'dır. Overall height yalnız referans 1, 3 ve 5'ten oluşan onaylı height/current-parapet calibration setinden REFERENCE_CALIBRATED olacak ve blockout gate kaydında sayısal metre değeri bulunacak. Referans 2 ve 4 detail-only'dir; overall height veya current parapet kalibrasyonuna katma. Başka boyut, duvar kalınlığı veya yükseklik sayısı icat etme.
 1 Blender Unit = 1 metre
 Blender Z-up kullanılacak; root Three.js için elle döndürülmeyecek.
 
 BİREBİR KORU:
 - 17.20 x 17.30 m ağır kare podyum, podyumun merkezine oturan 7.95 m çaplı yuvarlak tambur ve iki form arasındaki belirgin setback/cornice ilişkisini koru.
 - Hızlı rota finalinde tek bakışta okunan heavy compact silhouette'i koru; tamburu inceltme, podyumu hafifletme, yapıyı uzun fantasy tower oranına çekme.
-- Kuzeydoğu/doğu ana giriş yönünü, kapının podyum cephesindeki konumunu, kapalı exterior state'i ve yalnız girişten okunacak sığ koridor ipucunu koru.
+- `northeast facade` ana giriş yönünü, kapının podyum cephesindeki konumunu, kapalı exterior state'i ve yalnız girişten okunacak sığ koridor ipucunu koru.
 - Ana girişin iki yanındaki toplam on iki faskes motifinin, her yanda altı adet olacak biçimde yer aldığı relief zone'u koru. Aşınmış motifleri keskin yeni oyma, dekoratif balta dizisi veya fantastik sembol olarak yeniden tasarlama.
 - Referans 1, 3 ve 5'teki current restored low rubble parapet ile tambur üst cornice profilini koru. Referans 2 ve 4'te detay alanı dışında görülebilecek eski upper-edge durumunu kullanma.
 - Savunma hikâyesi için kuleye bitişik yalnız sınırlı wall fragments ve sea-facing ground edge tut; bunlar ana silüetle yarışmayacak.
@@ -38,16 +38,16 @@ DEĞİŞTİRİLEBİLİR:
 
 MODÜLER PARÇALAR:
 - hidirlik_tower_root: tek root; world origin'de, scale 1/1/1, rotation 0/0/0 ve temiz transformlarla.
-- mesh_square_podium: 17.20 x 17.30 m near-square alt kütle, doğrulanmış entrance orientation, taban moulding ve restrained upper cornice; tambur, giriş, relief ve duvar fragmanlarıyla birleştirme.
+- mesh_square_podium: 17.20 x 17.30 m near-square alt kütle, doğrulanmış `northeast facade` entrance orientation, taban moulding ve restrained upper cornice; tambur, giriş, relief ve duvar fragmanlarıyla birleştirme.
 - mesh_circular_drum: 7.95 m çaplı merkezlenmiş yuvarlak üst gövde, current cornice ve low rubble parapet; podyumdan bağımsız seçilebilir story mesh'i.
-- mesh_entrance: kuzeydoğu/doğu ana girişin jamb, lintel/cornice, kapı recess'i ve exterior-visible kalınlığı. Kapı kanadı açılmayacak ve hareketli parça olmayacak.
+- mesh_entrance: `northeast facade` ana girişin jamb, lintel/cornice, kapı recess'i ve exterior-visible kalınlığı. Kapı kanadı açılmayacak ve hareketli parça olmayacak.
 - mesh_entrance_corridor_hint: mesh_entrance arkasında sadece giriş eşiğinden görülen sığ, kapalı ve koyu koridor ipucu; oda, merdiven, niş, haç planlı hacim veya explorable interior üretme.
 - mesh_fasces_reliefs: ana girişin iki yanında, her tarafta altı olmak üzere toplam on iki aşınmış faskes motifinin taş relief zone'u; giriş duvarından ayrı seçilebilir, fakat yüzeyden kopuk veya yeni oyulmuş gibi olmayacak.
 - mesh_wall_fragments: kuleyi sonradan savunma sistemiyle ilişkilendiren, referans 1 ve 5'te doğrulanan sınırlı bitişik duvar kalıntıları; tam sur hattı veya tam kazı rekonstrüksiyonu üretme.
 - mesh_ground_edge: tower footprint, exposed base moulding, restrained archaeological level transition ve sea-facing edge'i anlatan küçük zemin parçası; full floor, falez, park veya seyir terası değil.
 - hotspot_square_and_circle: Empty; podyum-tambur geçişini ve iki formu birlikte işaretleyen, mesh içine gömülmeyen erişilebilir konum.
 - focus_square_and_circle: Empty; mesh_square_podium ve mesh_circular_drum ilişkisini düşük üç-çeyrek kadrajda, kare tabanı kaybetmeden gösteren hedef.
-- hotspot_entrance: Empty; kuzeydoğu/doğu kapının önünde, duvar veya eşik içine gömülmeden.
+- hotspot_entrance: Empty; `northeast facade` kapısının önünde, duvar veya eşik içine gömülmeden.
 - focus_entrance: Empty; mesh_entrance ve mesh_entrance_corridor_hint katmanını açık interior izlenimi vermeden okunur kılan yakın hedef.
 - hotspot_fasces: Empty; giriş yanındaki relief zone önünde, mesh_fasces_reliefs yüzeyine gömülmeden ve ziyaretçi erişim yolunu bozmadan.
 - focus_fasces: Empty; kapıyı bağlam olarak tutarken iki yandaki faskes alanının ve aşınmış taş kabartma derinliğinin okunmasını sağlayan hedef.
@@ -99,7 +99,7 @@ EXPORT:
 
 ONAY KAPILARI:
 1. Referans kilidi: beş attachment'ı sırayla onaylat. Referans 1, 3 ve 5'in current restored upper silhouette için; referans 2'nin yalnız entrance/fasces zone için; referans 4'ün yalnız weathered masonry için kullanılacağını ve referans 5'in archaeological ground context önceliğini kaydet.
-2. Ölçülü blockout ve bounding box: podium planını 17.20 x 17.30 m, centered drum diameter'ı 7.95 m olarak doğrula; northeast/east entrance orientation, square-to-circle setback ve compact silhouette'i onaylat. Aynı onaylı setten kalibre edilen overall height'ı metre cinsinden tek sayısal değer olarak kaydet. Bu height kaydı olmadan sonraki kapıya geçme.
+2. Ölçülü blockout ve bounding box: podium planını 17.20 x 17.30 m, centered drum diameter'ı 7.95 m olarak doğrula; `northeast facade` entrance orientation, square-to-circle setback ve compact silhouette'i onaylat. Yalnız referans 1, 3 ve 5'ten kalibre edilen overall height'ı metre cinsinden tek sayısal değer olarak kaydet; referans 2 ve 4'ü height/current-parapet kalibrasyonundan hariç tut. Bu height kaydı olmadan sonraki kapıya geçme.
 3. Modüler parça ve node hiyerarşisi: yedi zorunlu mesh ile sekiz zorunlu hotspot/focus Empty node'unu outliner görünümüyle; kapı pivotu, rotating part, animation, morph, optional node ve historic alternatif olmadığını ayrıca onaylat.
 4. Materyal görünümü: #A98F6D / metallic 0 / roughness 0.88 limestone ile #62564A / metallic 0 / roughness 0.95 joint hedeflerini, restrained weathering'i, 1K material seti, optional 2K normal koşulunu ve maksimum dört materyali onaylat.
 5. GLB export: gate 2'de kayıtlı 17.20 x 17.30 m podium, 7.95 m drum diameter ve numeric overall height değerini tekrar doğrula; 80k triangle, texture/material bütçeleri, temiz root transform, zorunlu node adları, exterior-only static state, embedded texture ve current restored silhouette kontrollerinden sonra ayrıca onaylat.
