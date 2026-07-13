@@ -45,3 +45,105 @@ test("rejects sections in the wrong order", () => {
     .replace("TEMP:", "REFERANSLAR:");
   assert.match(validatePrompt(text, "01-hadrian-gate.md").join("\n"), /section order/i);
 });
+
+test("rejects a sixth attachment slot", () => {
+  const text = validPrompt("01-hadrian-gate.md").replace(
+    "5. ref-05-hadrian.jpg",
+    "5. ref-05-hadrian.jpg\n6. ref-06-hadrian.jpg",
+  );
+  assert.match(validatePrompt(text, "01-hadrian-gate.md").join("\n"), /attachment reference/i);
+});
+
+test("rejects a duplicate attachment slot", () => {
+  const text = validPrompt("01-hadrian-gate.md").replace(
+    "1. ref-01-hadrian.jpg",
+    "1. ref-01-hadrian.jpg\n1. ref-01-hadrian-detail.jpg",
+  );
+  assert.match(validatePrompt(text, "01-hadrian-gate.md").join("\n"), /attachment reference/i);
+});
+
+test("rejects attachment slots out of order", () => {
+  const text = validPrompt("01-hadrian-gate.md")
+    .replace("1. ref-01-hadrian.jpg", "TEMP-REFERENCE")
+    .replace("2. ref-02-hadrian.jpg", "1. ref-01-hadrian.jpg")
+    .replace("TEMP-REFERENCE", "2. ref-02-hadrian.jpg");
+  assert.match(validatePrompt(text, "01-hadrian-gate.md").join("\n"), /attachment reference/i);
+});
+
+test("rejects an incomplete attachment filename", () => {
+  const text = validPrompt("01-hadrian-gate.md").replace("1. ref-01-hadrian.jpg", "1. ref-01-");
+  assert.match(validatePrompt(text, "01-hadrian-gate.md").join("\n"), /attachment reference/i);
+});
+
+test("rejects an unnumbered sixth attachment filename", () => {
+  const text = validPrompt("01-hadrian-gate.md").replace(
+    "5. ref-05-hadrian.jpg",
+    "5. ref-05-hadrian.jpg\nref-06-hadrian.jpg",
+  );
+  assert.match(validatePrompt(text, "01-hadrian-gate.md").join("\n"), /attachment reference/i);
+});
+
+test("rejects a zero-padded attachment line number", () => {
+  const text = validPrompt("01-hadrian-gate.md").replace("1. ref-01-hadrian.jpg", "01. ref-01-hadrian.jpg");
+  assert.match(validatePrompt(text, "01-hadrian-gate.md").join("\n"), /attachment reference/i);
+});
+
+test("rejects a heading embedded in other line text", () => {
+  const text = validPrompt("01-hadrian-gate.md").replace("ASSET:", "PREFACE ASSET:");
+  assert.match(validatePrompt(text, "01-hadrian-gate.md").join("\n"), /missing section: ASSET:/i);
+});
+
+test("rejects a duplicate standalone heading", () => {
+  const text = validPrompt("01-hadrian-gate.md").replace(
+    "hadrian_gate_root",
+    "hadrian_gate_root\nASSET:",
+  );
+  assert.match(validatePrompt(text, "01-hadrian-gate.md").join("\n"), /duplicate section: ASSET:/i);
+});
+
+test("requires the exact asset filename", () => {
+  const text = validPrompt("01-hadrian-gate.md").replace("hadrian-gate.glb", "hadrian-gate.glb.bak");
+  assert.match(validatePrompt(text, "01-hadrian-gate.md").join("\n"), /missing asset name: hadrian-gate\.glb/i);
+});
+
+test("requires the exact root node identifier", () => {
+  const text = validPrompt("01-hadrian-gate.md").replace("hadrian_gate_root", "hadrian_gate_root_copy");
+  assert.match(validatePrompt(text, "01-hadrian-gate.md").join("\n"), /missing root node: hadrian_gate_root/i);
+});
+
+test("requires the exact story node identifier", () => {
+  const text = validPrompt("01-hadrian-gate.md").replace(
+    "hotspot_triple_arches",
+    "hotspot_triple_arches_copy",
+  );
+  assert.match(
+    validatePrompt(text, "01-hadrian-gate.md").join("\n"),
+    /missing required token: hotspot_triple_arches/i,
+  );
+});
+
+test("rejects a Blender numeric node suffix", () => {
+  const text = validPrompt("01-hadrian-gate.md").replace(
+    "hotspot_triple_arches",
+    "hotspot_triple_arches.001",
+  );
+  assert.match(
+    validatePrompt(text, "01-hadrian-gate.md").join("\n"),
+    /invalid node identifier: hotspot_triple_arches\.001/i,
+  );
+});
+
+test("rejects a non-ASCII node identifier", () => {
+  const text = validPrompt("01-hadrian-gate.md").replace("mesh_arch_left", "mesh_arch_left\nmesh_kapı");
+  assert.match(validatePrompt(text, "01-hadrian-gate.md").join("\n"), /invalid node identifier: mesh_kapı/i);
+});
+
+test("rejects a kebab-case node identifier", () => {
+  const text = validPrompt("01-hadrian-gate.md").replace("mesh_arch_left", "mesh_arch_left\nmesh_arch-right");
+  assert.match(validatePrompt(text, "01-hadrian-gate.md").join("\n"), /invalid node identifier: mesh_arch-right/i);
+});
+
+test("rejects an uppercase node identifier", () => {
+  const text = validPrompt("01-hadrian-gate.md").replace("mesh_arch_left", "mesh_arch_left\nMesh_Arch_Right");
+  assert.match(validatePrompt(text, "01-hadrian-gate.md").join("\n"), /Invalid node identifier: Mesh_Arch_Right/);
+});

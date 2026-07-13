@@ -59,37 +59,89 @@ export const ASSET_SPECS = {
 };
 
 function sectionOrderErrors(text) {
-  const indexes = REQUIRED_HEADINGS.map((heading) => ({ heading, index: text.indexOf(heading) }));
-  const missing = indexes.filter(({ index }) => index === -1).map(({ heading }) => `Missing section: ${heading}`);
-  if (missing.length) return missing;
-  for (let index = 1; index < indexes.length; index += 1) {
-    if (indexes[index].index < indexes[index - 1].index) {
-      return [`Invalid section order near ${indexes[index].heading}`];
+  const lines = text.split(/\r?\n/);
+  const locations = REQUIRED_HEADINGS.map((heading) => ({
+    heading,
+    indexes: lines.flatMap((line, index) => (line === heading ? [index] : [])),
+  }));
+  const cardinalityErrors = locations.flatMap(({ heading, indexes }) => {
+    if (indexes.length === 0) return [`Missing section: ${heading}`];
+    if (indexes.length > 1) return [`Duplicate section: ${heading}`];
+    return [];
+  });
+  if (cardinalityErrors.length) return cardinalityErrors;
+  for (let index = 1; index < locations.length; index += 1) {
+    if (locations[index].indexes[0] < locations[index - 1].indexes[0]) {
+      return [`Invalid section order near ${locations[index].heading}`];
     }
   }
   return [];
+}
+
+function attachmentReferenceErrors(text) {
+  const lines = text.split(/\r?\n/);
+  const referenceStart = lines.indexOf("REFERANSLAR:");
+  const measurementStart = lines.indexOf("ÖLÇÜ:");
+  if (referenceStart === -1 || measurementStart === -1 || measurementStart < referenceStart) return [];
+
+  const referenceLines = lines.slice(referenceStart + 1, measurementStart).filter((line) => line.trim() !== "");
+  const parsedReferences = referenceLines.map((line) =>
+    line.match(/^(\d+)\.\s+(ref-(\d{2})-[a-z0-9]+(?:-[a-z0-9]+)*\.(?:avif|jpe?g|png|tiff?|webp))$/),
+  );
+  const filenames = parsedReferences.filter(Boolean).map((match) => match[2]);
+  const hasExpectedSlots = parsedReferences.every(
+    (match, index) =>
+      match && match[1] === String(index + 1) && match[3] === String(index + 1).padStart(2, "0"),
+  );
+  if (
+    referenceLines.length !== 5 ||
+    parsedReferences.some((match) => !match) ||
+    !hasExpectedSlots ||
+    new Set(filenames).size !== filenames.length
+  ) {
+    return ["Invalid attachment references: expected exactly five complete unique filenames in slots 1-5 in order"];
+  }
+  return [];
+}
+
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function hasExactFileToken(text, token) {
+  const escapedToken = escapeRegExp(token);
+  return new RegExp(
+    `(?<![\\p{L}\\p{N}_.-])${escapedToken}(?![\\p{L}\\p{N}_-]|\\.[\\p{L}\\p{N}])`,
+    "u",
+  ).test(text);
+}
+
+function nodeIdentifiers(text) {
+  const nodePattern =
+    /(?<![\p{L}\p{N}_])((?:(?:mesh|hotspot|focus|pivot|optional)_[\p{L}\p{N}_-]+|[\p{L}\p{N}_-]+_root)(?:\.\d{3})?)(?![\p{L}\p{N}_])/giu;
+  return [...text.matchAll(nodePattern)].map((match) => match[1]);
 }
 
 export function validatePrompt(text, fileName) {
   const spec = ASSET_SPECS[fileName];
   if (!spec) return [`Unknown prompt file: ${fileName}`];
   const errors = sectionOrderErrors(text);
-  if (!text.includes(spec.asset)) errors.push(`Missing asset name: ${spec.asset}`);
-  if (!text.includes(spec.root)) errors.push(`Missing root node: ${spec.root}`);
+  const identifiers = nodeIdentifiers(text);
+  const identifierSet = new Set(identifiers);
+  if (!hasExactFileToken(text, spec.asset)) errors.push(`Missing asset name: ${spec.asset}`);
+  if (!identifierSet.has(spec.root)) errors.push(`Missing root node: ${spec.root}`);
   for (const token of spec.tokens) {
-    if (!text.includes(token)) errors.push(`Missing required token: ${token}`);
+    if (!identifierSet.has(token)) errors.push(`Missing required token: ${token}`);
+  }
+  for (const identifier of new Set(identifiers)) {
+    if (!/^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$/.test(identifier)) {
+      errors.push(`Invalid node identifier: ${identifier}`);
+    }
   }
   if (/\b(?:TBD|TODO|FIXME)\b/i.test(text) || /\[[^\]]+\]/.test(text)) {
     errors.push("Unresolved template marker detected");
   }
-  const referenceStart = text.indexOf("REFERANSLAR:");
-  const measurementStart = text.indexOf("ÖLÇÜ:");
-  const references = text.slice(referenceStart, measurementStart);
-  for (let number = 1; number <= 5; number += 1) {
-    if (!new RegExp(`^${number}\\.\\s+ref-0${number}-`, "m").test(references)) {
-      errors.push(`Missing attachment reference slot ${number}`);
-    }
-  }
+  errors.push(...attachmentReferenceErrors(text));
   if (!text.includes("1 Blender Unit = 1 metre")) errors.push("Missing Blender unit rule");
   if (!text.includes('Ben "hazır" demeden export alma')) errors.push("Missing export approval gate");
   return errors;
