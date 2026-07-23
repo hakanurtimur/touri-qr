@@ -86,6 +86,10 @@
 }
 
 .wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
   width: max-content;
   color: var(--ink);
   font-size: 0.8rem;
@@ -372,7 +376,9 @@
   bottom: 1.5rem;
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 0.8rem;
+  min-width: 44px;
   min-height: 44px;
   color: var(--muted) !important;
   font-size: 0.72rem;
@@ -622,6 +628,15 @@
   content: counter(route-stops, decimal-leading-zero);
   font-size: 0.62rem;
   letter-spacing: 0.08em;
+}
+
+.routeExpansionLabel {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.61rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .atlas {

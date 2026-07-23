@@ -44,9 +44,26 @@ function ArrowIcon() {
 function RouteStopNames({ stopIds }: { stopIds: readonly PilotStopId[] }) {
   return (
     <ol className={styles.routeStops} aria-label="Rota durakları">
-      {stopIds.map((stopId) => (
-        <li key={stopId}>{STOP_BY_ID.get(stopId)?.name}</li>
-      ))}
+      {stopIds.map((stopId) => {
+        const stop = STOP_BY_ID.get(stopId);
+
+        if (!stop) {
+          return null;
+        }
+
+        return (
+          <li
+            key={stopId}
+            data-route-stop={stop.id}
+            data-stop-status={stop.status}
+          >
+            <span>{stop.name}</span>
+            {stop.status === "expansion" && (
+              <span className={styles.routeExpansionLabel}>Genişleyen içerik</span>
+            )}
+          </li>
+        );
+      })}
     </ol>
   );
 }
@@ -79,7 +96,7 @@ export function LandingPage() {
         </nav>
       </header>
 
-      <main id="ana-icerik">
+      <main id="ana-icerik" tabIndex={-1}>
         <section
           className={styles.hero}
           id="deneyim"

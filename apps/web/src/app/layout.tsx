@@ -1,18 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Manrope } from "next/font/google";
 import "./globals.css";
-
-const manrope = Manrope({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-manrope",
-  display: "swap",
-});
-
-const bodoni = Bodoni_Moda({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-bodoni",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: {
@@ -32,7 +19,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="tr" className={`${manrope.variable} ${bodoni.variable}`}>
+    <html lang="tr">
       <body>{children}</body>
     </html>
   );
