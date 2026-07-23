@@ -32,8 +32,12 @@ describe("landing content contract", () => {
       "yivli-minaret",
       "old-marina",
     ]);
-    expect(PILOT_STOPS.filter((stop) => stop.status === "model-ready")).toHaveLength(4);
-    expect(PILOT_STOPS.filter((stop) => stop.status === "expansion")).toHaveLength(2);
+    expect(
+      PILOT_STOPS.filter((stop) => stop.status === "model-ready").map((stop) => stop.id),
+    ).toEqual(["hadrian-gate", "hesapci-street", "kesik-minare", "hidirlik-tower"]);
+    expect(
+      PILOT_STOPS.filter((stop) => stop.status === "expansion").map((stop) => stop.id),
+    ).toEqual(["yivli-minaret", "old-marina"]);
     expect(routeStopIds).toEqual(expect.arrayContaining(PILOT_STOPS.map((stop) => stop.id)));
 
     const copy = JSON.stringify({ LANDING_COPY, LANDING_ROUTES, PILOT_STOPS });
