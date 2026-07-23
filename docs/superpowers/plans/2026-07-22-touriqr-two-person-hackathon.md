@@ -146,10 +146,12 @@ docs/hackathon/run-of-show.md
 
 **Interfaces:** Her asset, `landmark-glb-contracts.json` içindeki `rootNode`, `hotspotNode`, `focusNode` ve `meshNodes` alanlarını karşılar. Runtime yalnızca `/models/${slug}.glb` public yolunu bilir.
 
-- [ ] Hadrian Gate'i mevcut onaylı dosya olarak koru.
-- [ ] `/Users/admin/Documents/Blender-MCP-Workbench/output/hesapci-street.glb` dosyasını `apps/web/public/models/hesapci-street.glb` hedefine kopyala.
-- [ ] Kesik Minare, Hıdırlık Tower, Yivli Minaret ve Old Marina üretimlerini ilgili prompt/reference pack ile tamamla.
-- [ ] Dört yeni çıktıyı tam olarak `kesik-minare.glb`, `hidirlik-tower.glb`, `yivli-minaret.glb`, `old-marina.glb` adlarıyla `apps/web/public/models/` altına al.
+- [x] Hadrian Gate'i mevcut onaylı dosya olarak koru.
+- [x] `/Users/admin/Documents/Blender-MCP-Workbench/output/hesapci-street.glb` dosyasını `apps/web/public/models/hesapci-street.glb` hedefine kopyala.
+- [x] Kesik Minare üretimini ilgili prompt/reference pack ile tamamla ve `apps/web/public/models/kesik-minare.glb` hedefine kopyala.
+- [ ] Hıdırlık Tower üretimini tamamla ve `apps/web/public/models/hidirlik-tower.glb` hedefine kopyala.
+- [ ] Yivli Minaret üretimini tamamla ve `apps/web/public/models/yivli-minaret.glb` hedefine kopyala.
+- [ ] Old Marina üretimini tamamla ve `apps/web/public/models/old-marina.glb` hedefine kopyala.
 - [ ] Altı asset'in root, mesh, hotspot, focus ve bütçe değerlerini `landmark-glb-contracts.json` içinde tek veri kaynağı olarak tanımla.
 - [ ] `check-hadrian-glb.mjs` içindeki GLB JSON chunk okuma kodunu `check-landmark-glbs.mjs` içine genelleştir; beklenen node listelerini JSON contract dosyasından oku.
 - [ ] `package.json` içindeki komutu `"check:glb": "node scripts/check-landmark-glbs.mjs"` yap.
