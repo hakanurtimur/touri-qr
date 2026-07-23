@@ -11,7 +11,7 @@
   --content: min(calc(100% - (2 * var(--gutter))), 90rem);
   position: relative;
   min-width: 0;
-  overflow: clip;
+  overflow-x: clip;
   background: var(--night);
   color: var(--ink);
   font-family: var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;
@@ -329,6 +329,47 @@
   font-size: 0.64rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+
+.heroExperience,
+.heroCanvasLoading {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+
+.heroExperience {
+  pointer-events: none;
+}
+
+.heroExperience canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.heroAtmosphere:has(.heroExperience canvas) .gateSilhouette {
+  opacity: 0;
+}
+
+.heroCanvasLoading {
+  display: grid;
+  place-items: center;
+}
+
+.heroCanvasLoading span {
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid rgb(103 232 249 / 22%);
+  border-top-color: var(--cyan);
+  border-radius: 50%;
+  animation: hero-loading 900ms linear infinite;
+}
+
+@keyframes hero-loading {
+  to {
+    transform: rotate(1turn);
+  }
 }
 
 .pilotSignal {
@@ -1281,5 +1322,9 @@
   .heroAtmosphere {
     opacity: 0.62;
     transform: none;
+  }
+
+  .heroCanvasLoading span {
+    animation: none;
   }
 }

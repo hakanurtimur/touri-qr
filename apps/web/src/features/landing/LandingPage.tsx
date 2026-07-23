@@ -5,6 +5,7 @@ import {
   PILOT_STOPS,
   type PilotStopId,
 } from "./landing-content";
+import HeroExperienceClient from "./HeroExperienceClient";
 import styles from "./landing.module.css";
 
 const STOP_BY_ID = new Map(PILOT_STOPS.map((stop) => [stop.id, stop]));
@@ -111,6 +112,7 @@ export function LandingPage() {
               <i />
               <i />
             </div>
+            <HeroExperienceClient />
             <span className={styles.sceneLabel}>3B sahne alanı · Hadrian Kapısı</span>
           </div>
 

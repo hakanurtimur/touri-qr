@@ -1,0 +1,108 @@
+export type Vector3Tuple = readonly [number, number, number];
+
+export type HeroPose = {
+  camera: {
+    position: Vector3Tuple;
+    target: Vector3Tuple;
+  };
+  model: {
+    position: Vector3Tuple;
+    rotation: Vector3Tuple;
+  };
+};
+
+export const HADRIAN_BOUNDS = {
+  min: [-6.9, 0, -2.4],
+  max: [6.9, 8, 2.4],
+  center: [0, 4, 0],
+  size: [13.8, 8, 4.8],
+} as const;
+
+const START_POSE: HeroPose = {
+  camera: {
+    position: [HADRIAN_BOUNDS.size[0] * 0.6, HADRIAN_BOUNDS.size[1] * 0.6, 22.8],
+    target: [0, -0.4, 0],
+  },
+  model: {
+    position: [
+      HADRIAN_BOUNDS.size[0] * 0.1,
+      -HADRIAN_BOUNDS.center[1],
+      HADRIAN_BOUNDS.size[2] * -0.05,
+    ],
+    rotation: [0, -0.22, 0],
+  },
+};
+
+const END_POSE: HeroPose = {
+  camera: {
+    position: [HADRIAN_BOUNDS.size[0] * 0.05, HADRIAN_BOUNDS.size[1] * 0.3, 10.8],
+    target: [0, -0.9, 0],
+  },
+  model: {
+    position: [
+      HADRIAN_BOUNDS.size[0] * -0.05,
+      -HADRIAN_BOUNDS.center[1],
+      HADRIAN_BOUNDS.size[2] * 0.05,
+    ],
+    rotation: [0, 0.06, 0],
+  },
+};
+
+export function clampHeroProgress(progress: number) {
+  if (!Number.isFinite(progress)) {
+    return 0;
+  }
+
+  return Math.min(1, Math.max(0, progress));
+}
+
+function interpolate(start: number, end: number, progress: number) {
+  const value = start + (end - start) * progress;
+
+  return Math.round(value * 1_000_000) / 1_000_000;
+}
+
+function interpolateVector(
+  start: Vector3Tuple,
+  end: Vector3Tuple,
+  progress: number,
+): Vector3Tuple {
+  return [
+    interpolate(start[0], end[0], progress),
+    interpolate(start[1], end[1], progress),
+    interpolate(start[2], end[2], progress),
+  ];
+}
+
+export function getHeroPose(progress: number): HeroPose {
+  const clampedProgress = clampHeroProgress(progress);
+  const easedProgress =
+    clampedProgress * clampedProgress * (3 - 2 * clampedProgress);
+
+  return {
+    camera: {
+      position: interpolateVector(
+        START_POSE.camera.position,
+        END_POSE.camera.position,
+        easedProgress,
+      ),
+      target: interpolateVector(
+        START_POSE.camera.target,
+        END_POSE.camera.target,
+        easedProgress,
+      ),
+    },
+    model: {
+      position: interpolateVector(
+        START_POSE.model.position,
+        END_POSE.model.position,
+        easedProgress,
+      ),
+      rotation: interpolateVector(
+        START_POSE.model.rotation,
+        END_POSE.model.rotation,
+        easedProgress,
+      ),
+    },
+  };
+}
