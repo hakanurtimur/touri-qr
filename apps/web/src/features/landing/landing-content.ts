@@ -1,19 +1,21 @@
+export type PilotStopId =
+  | "hadrian-gate"
+  | "hesapci-street"
+  | "kesik-minare"
+  | "hidirlik-tower"
+  | "yivli-minaret"
+  | "old-marina";
+
 export interface LandingRoute {
   readonly id: "quick-discovery" | "history-culture" | "photo-sunset";
   readonly name: string;
   readonly duration: "30–35 dk" | "60 dk";
   readonly intent: string;
-  readonly stopIds: readonly string[];
+  readonly stopIds: readonly PilotStopId[];
 }
 
 export interface PilotStop {
-  readonly id:
-    | "hadrian-gate"
-    | "hesapci-street"
-    | "kesik-minare"
-    | "hidirlik-tower"
-    | "yivli-minaret"
-    | "old-marina";
+  readonly id: PilotStopId;
   readonly name: string;
   readonly status: "model-ready" | "expansion";
   readonly description: string;
