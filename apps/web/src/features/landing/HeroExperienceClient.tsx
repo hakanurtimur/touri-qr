@@ -11,6 +11,7 @@ import {
   useState,
 } from "react";
 import { createHeroPose, writeHeroPose } from "./hero-motion";
+import { probeWebGL2 } from "./hero-webgl";
 import styles from "./landing.module.css";
 import { useHeroScroll } from "./useHeroScroll";
 
@@ -47,19 +48,6 @@ class HeroCanvasErrorBoundary extends Component<
 
 const noInvalidate = () => undefined;
 
-function supportsWebGL() {
-  try {
-    const canvas = document.createElement("canvas");
-
-    return Boolean(
-      canvas.getContext("webgl2", { powerPreference: "high-performance" }) ??
-        canvas.getContext("webgl", { powerPreference: "high-performance" }),
-    );
-  } catch {
-    return false;
-  }
-}
-
 export default function HeroExperienceClient() {
   const boundaryRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef(0);
@@ -72,6 +60,7 @@ export default function HeroExperienceClient() {
     setStatus((current) => (current === "failed" ? current : "ready"));
   }, []);
   const handleFailure = useCallback(() => {
+    setCanRenderCanvas(false);
     setStatus("failed");
   }, []);
 
@@ -79,7 +68,7 @@ export default function HeroExperienceClient() {
 
   useEffect(() => {
     const availabilityFrame = window.requestAnimationFrame(() => {
-      if (supportsWebGL()) {
+      if (probeWebGL2(document.createElement("canvas"))) {
         setCanRenderCanvas(true);
       } else {
         handleFailure();
@@ -113,10 +102,11 @@ export default function HeroExperienceClient() {
       data-hero-experience
       data-hero-status={status}
     >
-      {canRenderCanvas && (
+      {canRenderCanvas && status !== "failed" && (
         <HeroCanvasErrorBoundary onError={handleFailure}>
           <HeroCanvas
             invalidateRef={invalidateRef}
+            onFailure={handleFailure}
             onReady={handleReady}
             pose={pose}
             progressRef={progressRef}

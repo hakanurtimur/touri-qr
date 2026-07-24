@@ -63,7 +63,7 @@ The helper uses the measured GLB bounds:
 - GSAP animates only transform/opacity on hero copy, pilot signal, and header. It does not animate body layout dimensions.
 - Native scrolling remains authoritative; no smooth-scroll library or scroll proxy is present.
 - Canvas, loader, and CSS scene are decorative and hidden from assistive technology. The semantic copy, links, navigation, and CSS silhouette remain server-rendered and visible without JavaScript/WebGL.
-- The opaque WebGL background was removed after visual review so the alpha Canvas composes with the CSS atmosphere. The CSS gate fallback is retained and hidden only once a Canvas exists.
+- The opaque WebGL background was removed after visual review so the alpha Canvas composes with the CSS atmosphere. The CSS gate fallback is retained and hidden only after the GLB has rendered its first frame and explicit readiness is set.
 - Reduced motion disables the loader rotation as well as pin/scrub choreography.
 
 ## Verification
@@ -145,7 +145,7 @@ Tests 2 passed (2)
 - The spinner persists through dynamic Canvas mount and GLB suspension. Readiness is reported once, on the browser frame following the first R3F frame that contains the model.
 - The closest `[data-hero-scene-slot]` receives `data-webgl-ready="true"` only in `ready`; CSS hides the silhouette only for that attribute. The former `:has(canvas)` heuristic was removed.
 - A local React error boundary contains dynamic chunk, GLB, and R3F render errors. `failed` removes the spinner and readiness attribute while preserving the server HTML and CSS silhouette.
-- A WebGL preflight avoids mounting Canvas when neither WebGL2 nor WebGL is available.
+- A WebGL2-only preflight avoids mounting Canvas when the required renderer context is unavailable.
 - The installed R3F `Canvas.fallback` was inspected before use. In `@react-three/fiber@9.6.1`, it is rendered unconditionally as the HTML children of `<canvas>` rather than as an availability-only branch, so it cannot safely fire an unavailable callback. The prop remains `null`; true unavailability is handled by the preflight and rendering failures by the local boundary.
 
 Browser state evidence:
@@ -217,3 +217,81 @@ exit 0 — Next.js 16.2.10 production compile, TypeScript, and static prerender 
 ```
 
 The only remaining browser-console notice on successful runtime probes is the upstream `THREE.Clock` deprecation warning already documented above; there are no successful-path console errors.
+
+## Final blocker fix — WebGL2 parity and renderer-construction failure
+
+The preflight and actual renderer now use the same context requirements:
+
+```text
+alpha=true
+antialias=true
+powerPreference=high-performance
+context=webgl2 only
+```
+
+`probeWebGL2()` rejects missing or already-lost contexts and always attempts to release the detached probe context from `finally` through `WEBGL_lose_context?.loseContext()`. The renderer is now created by the R3F `gl` factory with the provided Canvas/default context parameters plus the same three attributes.
+
+Renderer construction is wrapped synchronously. If `new WebGLRenderer(...)` throws, `onFailure` is queued before the error is rethrown. This is necessary because the installed R3F `CanvasImpl` awaits `root.configure()` without forwarding configure rejection through its child React error boundary. Failed state sets `canRenderCanvas=false`, so the dynamic Canvas unmounts, the spinner ends, and the semantic/CSS fallback remains.
+
+Focused TDD evidence:
+
+```text
+pnpm test -- src/features/landing/hero-webgl.test.ts
+RED exit 1 — Cannot find module './hero-webgl'
+
+pnpm test -- src/features/landing/hero-webgl.test.ts
+GREEN exit 0 — 1 file passed, 2 tests passed
+```
+
+The focused tests assert:
+
+- only `webgl2` is requested;
+- the exact Canvas renderer attributes are used;
+- a healthy context passes;
+- a lost context fails;
+- both healthy and lost detached contexts call `loseContext()` once.
+
+Isolated browser probes:
+
+```text
+WebGL1-only:
+webgl2Calls=1, webgl1Calls=0, status=failed, canvasCount=0,
+spinner=false, silhouetteOpacity=0.68
+
+Explicit WebGL2 release:
+releaseCount=1, status=ready, data-webgl-ready=true
+
+Forced renderer constructor failure after successful preflight:
+webgl2Calls=2, status=failed, ready=null, canvasCount=0,
+spinner=false, silhouetteOpacity=0.68, semantic headline preserved
+
+Untouched normal:
+status=ready, data-webgl-ready=true, canvasCount=1,
+spinner=false, silhouetteOpacity=0
+
+Reduced motion:
+reduced=true, status=ready, data-webgl-ready=true,
+pinSpacers=0, copyOpacity=1
+```
+
+The forced failure deliberately produces the rethrown R3F configure rejection in the development console; the explicit failed DOM state is reached first and the page remains usable. Successful normal and reduced probes have zero console errors and only the upstream `THREE.Clock` deprecation warning.
+
+Final fresh verification:
+
+```text
+pnpm test
+exit 0 — 8 files passed, 16 tests passed
+
+pnpm exec tsc --noEmit
+exit 0
+
+pnpm exec eslint \
+  src/features/landing/HeroExperienceClient.tsx \
+  src/features/landing/HeroCanvas.tsx \
+  src/features/landing/hero-webgl.ts \
+  src/features/landing/hero-webgl.test.ts
+exit 0 — no warnings
+
+pnpm build
+exit 0 — Next.js production compile, TypeScript, and static prerender passed
+```

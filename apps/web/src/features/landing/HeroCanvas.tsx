@@ -4,21 +4,31 @@ import { ContactShadows } from "@react-three/drei";
 import { Canvas, useThree } from "@react-three/fiber";
 import {
   Suspense,
+  useCallback,
   useEffect,
   useRef,
+  type ComponentProps,
   type RefObject,
 } from "react";
-import { Group } from "three";
+import { Group, WebGLRenderer } from "three";
 import { HeroCameraRig } from "./HeroCameraRig";
 import { HeroModel } from "./HeroModel";
 import type { HeroPose } from "./hero-motion";
+import { HERO_WEBGL_ATTRIBUTES } from "./hero-webgl";
 
 type HeroCanvasProps = {
   invalidateRef: RefObject<() => void>;
+  onFailure: () => void;
   onReady: () => void;
   pose: HeroPose;
   progressRef: RefObject<number>;
 };
+
+type HeroRendererFactory = Extract<
+  NonNullable<ComponentProps<typeof Canvas>["gl"]>,
+  (...args: never[]) => unknown
+>;
+type HeroRendererProps = Parameters<HeroRendererFactory>[0];
 
 const noInvalidate = () => undefined;
 
@@ -45,11 +55,26 @@ function DemandInvalidator({
 
 export default function HeroCanvas({
   invalidateRef,
+  onFailure,
   onReady,
   pose,
   progressRef,
 }: HeroCanvasProps) {
   const modelRef = useRef<Group>(null);
+  const createRenderer = useCallback(
+    (defaultProps: HeroRendererProps) => {
+      try {
+        return new WebGLRenderer({
+          ...defaultProps,
+          ...HERO_WEBGL_ATTRIBUTES,
+        });
+      } catch (error) {
+        window.queueMicrotask(onFailure);
+        throw error;
+      }
+    },
+    [onFailure],
+  );
 
   return (
     <Canvas
@@ -60,11 +85,7 @@ export default function HeroCanvas({
         position: [8.28, 4.8, 22.8],
       }}
       dpr={[1, 1.5]}
-      gl={{
-        alpha: true,
-        antialias: true,
-        powerPreference: "high-performance",
-      }}
+      gl={createRenderer}
       fallback={null}
       frameloop="demand"
     >
