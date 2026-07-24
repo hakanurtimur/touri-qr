@@ -9,7 +9,14 @@
   --line: #35424d;
   --gutter: clamp(1.25rem, 4vw, 5rem);
   --content: min(calc(100% - (2 * var(--gutter))), 90rem);
+  --z-scene: 0;
+  --z-scene-canvas: 10;
+  --z-content: 20;
+  --z-header: 40;
+  --z-skip-link: 50;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
+  width: 100%;
   min-width: 0;
   overflow-x: clip;
   background: var(--night);
@@ -29,14 +36,14 @@
   color: inherit;
 }
 
-.page a:focus-visible {
+.page :where(a, button):focus-visible {
   outline: 3px solid var(--cyan);
   outline-offset: 4px;
 }
 
 .skipLink {
   position: fixed;
-  z-index: 1000;
+  z-index: var(--z-skip-link);
   top: 0.75rem;
   left: var(--gutter);
   transform: translateY(-180%);
@@ -47,7 +54,7 @@
   color: var(--night) !important;
   font-weight: 800;
   text-decoration: none;
-  transition: transform 180ms ease;
+  transition: transform 180ms var(--ease-out-expo);
 }
 
 .skipLink:focus {
@@ -56,16 +63,16 @@
 
 .siteHeader {
   position: fixed;
-  z-index: 100;
+  z-index: var(--z-header);
   top: 0;
   right: 0;
   left: 0;
   padding-top: max(1rem, env(safe-area-inset-top));
   background: linear-gradient(to bottom, rgb(8 16 24 / 78%), transparent);
   transition:
-    padding 240ms ease,
-    background-color 240ms ease,
-    backdrop-filter 240ms ease;
+    padding 240ms var(--ease-out-expo),
+    background-color 240ms var(--ease-out-expo),
+    backdrop-filter 240ms var(--ease-out-expo);
 }
 
 .siteHeader[data-header-state="compact"] {
@@ -114,7 +121,7 @@
   font-size: 0.82rem;
   font-weight: 600;
   text-decoration: none;
-  transition: color 180ms ease;
+  transition: color 180ms var(--ease-out-expo);
 }
 
 .navLinks a:hover {
@@ -145,7 +152,7 @@
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 1.6;
-  transition: transform 180ms ease;
+  transition: transform 180ms var(--ease-out-expo);
 }
 
 .navCta:hover .arrow,
@@ -165,20 +172,8 @@
     linear-gradient(145deg, #101a24 0%, var(--night) 56%);
 }
 
-.hero::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background-image:
-    linear-gradient(rgb(246 240 229 / 3%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(246 240 229 / 3%) 1px, transparent 1px);
-  background-size: 6rem 6rem;
-  content: "";
-  mask-image: linear-gradient(to bottom, black, transparent 82%);
-}
-
 .heroCopy {
-  z-index: 2;
+  z-index: var(--z-content);
   width: min(48rem, 58vw);
   margin-left: max(0px, calc((100vw - 90rem) / 2));
 }
@@ -210,6 +205,7 @@
   color: var(--muted);
   font-size: clamp(1rem, 1.3vw, 1.15rem);
   line-height: 1.7;
+  text-wrap: pretty;
 }
 
 .heroActions {
@@ -247,7 +243,7 @@
 
 .heroAtmosphere {
   position: absolute;
-  z-index: 0;
+  z-index: var(--z-scene);
   top: 10%;
   right: -4vw;
   bottom: 0;
@@ -322,19 +318,13 @@
 }
 
 .sceneLabel {
-  position: absolute;
-  right: 8%;
-  bottom: 3rem;
-  color: rgb(185 193 198 / 55%);
-  font-size: 0.64rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  display: none;
 }
 
 .heroExperience,
 .heroCanvasLoading {
   position: absolute;
-  z-index: 1;
+  z-index: var(--z-scene-canvas);
   inset: 0;
 }
 
@@ -374,7 +364,7 @@
 
 .pilotSignal {
   position: absolute;
-  z-index: 3;
+  z-index: var(--z-content);
   right: var(--gutter);
   bottom: clamp(5rem, 12vh, 8rem);
   display: flex;
@@ -412,7 +402,7 @@
 
 .scrollCue {
   position: absolute;
-  z-index: 3;
+  z-index: var(--z-content);
   right: var(--gutter);
   bottom: 1.5rem;
   display: flex;
@@ -587,6 +577,7 @@
 .routeBranch path {
   fill: none;
   stroke: var(--line);
+  stroke-linecap: round;
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
 }
@@ -723,7 +714,7 @@
 
 .stopMarker {
   position: relative;
-  z-index: 1;
+  z-index: var(--z-content);
   display: grid;
   width: 3rem;
   height: 3rem;
@@ -1013,7 +1004,7 @@
   text-underline-offset: 0.3em;
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 1100px) {
   .heroCopy {
     width: min(42rem, 68vw);
     margin-left: 0;
@@ -1061,7 +1052,7 @@
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 820px) {
   .nav {
     display: flex;
     justify-content: space-between;
@@ -1125,13 +1116,9 @@
     height: 64%;
   }
 
-  .sceneLabel {
-    display: none;
-  }
-
   .pilotSignal {
     right: auto;
-    bottom: 4.7rem;
+    bottom: 5.5rem;
     left: var(--gutter);
     width: calc(100% - (2 * var(--gutter)));
   }
@@ -1312,7 +1299,108 @@
   }
 }
 
+@media (orientation: landscape) and (max-height: 520px) {
+  .siteHeader {
+    padding-top: max(0.35rem, env(safe-area-inset-top));
+  }
+
+  .nav {
+    display: grid;
+    min-height: 52px;
+  }
+
+  .navLinks {
+    display: flex;
+    gap: clamp(1rem, 3vw, 2rem);
+  }
+
+  .navCta {
+    width: auto;
+    padding-inline: 1rem;
+  }
+
+  .navCta span {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    clip-path: none;
+    white-space: normal;
+  }
+
+  .hero {
+    align-items: start;
+    min-height: 100svh;
+    padding: 4.8rem var(--gutter) 1.25rem;
+  }
+
+  .heroCopy {
+    width: min(31rem, 62vw);
+  }
+
+  .geoLabel {
+    margin-bottom: 0.45rem;
+    font-size: 0.66rem;
+  }
+
+  .hero h1 {
+    max-width: 14ch;
+    font-size: clamp(2.4rem, 6.4vw, 3.45rem);
+    line-height: 0.9;
+  }
+
+  .heroPromise {
+    max-width: 50ch;
+    margin-top: 0.55rem;
+    font-size: 0.86rem;
+    line-height: 1.45;
+  }
+
+  .heroActions {
+    gap: 0.9rem;
+    margin-top: 0.7rem;
+  }
+
+  .primaryCta {
+    min-height: 44px;
+    padding: 0.65rem 1.1rem;
+  }
+
+  .heroAtmosphere {
+    top: 12%;
+    right: -7vw;
+    bottom: 0;
+    width: 61vw;
+    opacity: 0.58;
+  }
+
+  .heroHalo {
+    top: 4%;
+    width: min(37vw, 20rem);
+  }
+
+  .pilotSignal {
+    right: var(--gutter);
+    bottom: 1.5rem;
+    left: auto;
+    width: min(22rem, 38vw);
+  }
+
+  .pilotSignal p {
+    font-size: 0.74rem;
+  }
+
+  .scrollCue {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .page {
+    scroll-behavior: auto;
+  }
+
   .siteHeader,
   .skipLink,
   .arrow {
@@ -1326,5 +1414,10 @@
 
   .heroCanvasLoading span {
     animation: none;
+  }
+
+  .routeBranch path {
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
   }
 }

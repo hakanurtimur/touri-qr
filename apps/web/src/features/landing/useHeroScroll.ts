@@ -35,6 +35,21 @@ export function useHeroScroll({
       const header = document.querySelector<HTMLElement>(
         "[data-landing-header]",
       );
+      const routeField = document.querySelector<HTMLElement>("[data-route-path]");
+      const routeMaster = routeField?.querySelector<SVGPathElement>(
+        "[data-route-path-master]",
+      );
+      const routeBranches = Array.from(
+        routeField?.querySelectorAll<SVGPathElement>(
+          "[data-route-path-branch]",
+        ) ?? [],
+      );
+      const routePaths = [routeMaster, ...routeBranches].filter(
+        (path): path is SVGPathElement => Boolean(path),
+      );
+      const motionSections = Array.from(
+        document.querySelectorAll<HTMLElement>("[data-motion-section]"),
+      ).filter((section) => section !== hero);
       const media = gsap.matchMedia();
 
       const writeProgress = (progress: number) => {
@@ -117,8 +132,108 @@ export function useHeroScroll({
         return timeline;
       };
 
+      const getEntranceTargets = (section: HTMLElement) => {
+        const sectionName = section.dataset.motionSection;
+
+        if (sectionName === "platform") {
+          const map = section.querySelector<HTMLElement>("[data-platform-map]");
+
+          return [map?.previousElementSibling, map].filter(
+            (target): target is HTMLElement => target instanceof HTMLElement,
+          );
+        }
+
+        if (sectionName === "closing") {
+          return [
+            section.querySelector<HTMLElement>("[data-route-path-end]"),
+            section.querySelector<HTMLElement>("h2"),
+          ].filter(
+            (target): target is HTMLElement => target instanceof HTMLElement,
+          );
+        }
+
+        return Array.from(section.children)
+          .filter(
+            (target): target is HTMLElement => target instanceof HTMLElement,
+          )
+          .slice(0, 2);
+      };
+
+      const entranceTargets = motionSections.flatMap(getEntranceTargets);
+
+      const createRouteTimeline = () => {
+        if (!routeField || !routeMaster || routeBranches.length === 0) {
+          return;
+        }
+
+        for (const path of routePaths) {
+          const pathLength = path.getTotalLength();
+
+          gsap.set(path, {
+            strokeDasharray: pathLength,
+            strokeDashoffset: pathLength,
+          });
+        }
+
+        const routeTimeline = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: {
+            trigger: routeField,
+            start: "top 82%",
+            end: "bottom 44%",
+            pin: false,
+            scrub: 0.9,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        routeTimeline
+          .to(routeMaster, { strokeDashoffset: 0, duration: 0.72 }, 0)
+          .to(
+            routeBranches,
+            {
+              strokeDashoffset: 0,
+              duration: 0.36,
+              stagger: 0.08,
+            },
+            0.18,
+          );
+      };
+
+      const createSectionEntrances = () => {
+        for (const section of motionSections) {
+          const targets = getEntranceTargets(section);
+
+          if (targets.length === 0) {
+            continue;
+          }
+
+          const entrance = gsap.fromTo(
+            targets,
+            { opacity: 0, y: 28 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.62,
+              stagger: 0.07,
+              ease: "expo.out",
+              clearProps: "opacity,transform",
+              immediateRender: false,
+              paused: true,
+            },
+          );
+
+          ScrollTrigger.create({
+            trigger: section,
+            start: "top 86%",
+            once: true,
+            onEnter: () => entrance.play(0),
+          });
+        }
+      };
+
       media.add(
-        "(min-width: 761px) and (prefers-reduced-motion: no-preference)",
+        "(min-width: 821px) and (min-height: 521px) and (prefers-reduced-motion: no-preference)",
         () => {
           writeProgress(0);
           updateHeader(0);
@@ -127,7 +242,7 @@ export function useHeroScroll({
       );
 
       media.add(
-        "(max-width: 760px) and (prefers-reduced-motion: no-preference)",
+        "(max-width: 820px) and (prefers-reduced-motion: no-preference)",
         () => {
           writeProgress(0);
           updateHeader(0);
@@ -135,16 +250,58 @@ export function useHeroScroll({
         },
       );
 
+      media.add(
+        "(min-width: 821px) and (max-height: 520px) and (prefers-reduced-motion: no-preference)",
+        () => {
+          writeProgress(0);
+          updateHeader(0);
+          createScrollTimeline({ pin: false, end: "bottom top" });
+        },
+      );
+
+      media.add("(prefers-reduced-motion: no-preference)", () => {
+        createRouteTimeline();
+        createSectionEntrances();
+
+        return () => {
+          gsap.set(routePaths, {
+            clearProps: "strokeDasharray,strokeDashoffset",
+          });
+          gsap.set(entranceTargets, {
+            clearProps: "opacity,visibility,transform",
+          });
+        };
+      });
+
       media.add("(prefers-reduced-motion: reduce)", () => {
         writeProgress(1);
-        updateHeader(1);
-        gsap.set([copy, pilotSignal, header].filter(Boolean), {
-          clearProps: "opacity,transform",
+        updateHeader(0);
+        gsap.set(routePaths, { strokeDashoffset: 0 });
+        gsap.set(
+          [copy, pilotSignal, header, ...entranceTargets].filter(Boolean),
+          {
+            clearProps: "opacity,visibility,transform",
+          },
+        );
+
+        const reducedMotionHeader = ScrollTrigger.create({
+          trigger: hero,
+          start: "bottom top+=72",
+          onEnter: () => updateHeader(1),
+          onLeaveBack: () => updateHeader(0),
         });
+
+        return () => reducedMotionHeader.kill();
       });
 
       return () => {
         media.revert();
+        gsap.set(routePaths, {
+          clearProps: "strokeDasharray,strokeDashoffset",
+        });
+        gsap.set(entranceTargets, {
+          clearProps: "opacity,visibility,transform",
+        });
         writeProgress(0);
         header?.setAttribute("data-header-state", "hero");
       };

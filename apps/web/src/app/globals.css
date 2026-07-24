@@ -1,11 +1,20 @@
 :root {
-  --graphite: #0b1018;
-  --panel: rgba(21, 26, 34, 0.9);
-  --panel-border: rgba(255, 255, 255, 0.1);
-  --text: #f6f0e5;
-  --muted: #b7b0a4;
+  --night: #081018;
+  --night-raised: #101b26;
+  --ink: #f6f0e5;
+  --muted: #b9c1c6;
   --cyan: #67e8f9;
-  --gold: #f3c76b;
+  --gold: #d9a94e;
+  --coral: #e75b42;
+  --line: #35424d;
+  --graphite: var(--night);
+  --panel: rgb(16 27 38 / 92%);
+  --panel-border: rgb(53 66 77 / 72%);
+  --text: var(--ink);
+  --z-scene: 0;
+  --z-hint: 20;
+  --z-header: 30;
+  --z-panel: 40;
   color-scheme: dark;
 }
 
@@ -20,14 +29,26 @@ body {
   background: var(--graphite);
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
 body {
+  overflow-x: clip;
   color: var(--text);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    sans-serif;
+  font-family: var(--font-manrope), Manrope, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 button {
   font: inherit;
+  touch-action: manipulation;
+}
+
+:where(a, button):focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 4px;
 }
 
 .experience-shell {
@@ -47,7 +68,7 @@ button {
 
 .experience-header {
   position: absolute;
-  z-index: 30;
+  z-index: var(--z-header);
   top: 0;
   left: 0;
   right: 0;
@@ -102,23 +123,22 @@ button {
 .loading-panel,
 .error-panel {
   position: absolute;
-  z-index: 40;
+  z-index: var(--z-panel);
   left: 1rem;
   right: 1rem;
   bottom: max(1rem, env(safe-area-inset-bottom));
   padding: 1.25rem;
-  border: 1px solid var(--panel-border);
-  border-radius: 1.5rem;
+  border-radius: 14px;
   background: var(--panel);
   backdrop-filter: blur(18px);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 8px 8px rgb(0 0 0 / 24%);
 }
 
 .intro-card h1,
 .story-sheet h2,
 .error-panel h1 {
   margin: 0.35rem 0 0.7rem;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-bodoni), "Bodoni Moda", Georgia, "Times New Roman", serif;
   font-weight: 500;
   line-height: 1.02;
 }
@@ -213,12 +233,11 @@ button {
   height: 100%;
   border-radius: inherit;
   background: var(--cyan);
-  transition: width 0.2s ease;
 }
 
 .explore-hint {
   position: absolute;
-  z-index: 20;
+  z-index: var(--z-hint);
   left: 50%;
   bottom: max(1.2rem, env(safe-area-inset-bottom));
   transform: translateX(-50%);
@@ -264,9 +283,15 @@ button {
 }
 
 .hotspot-button:hover,
-.hotspot-button:focus-visible,
 .hotspot-button[data-state="active"] {
-  outline: none;
+  transform: scale(1.08);
+  background: var(--cyan);
+  color: #071117;
+}
+
+.hotspot-button:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 4px;
   transform: scale(1.08);
   background: var(--cyan);
   color: #071117;
@@ -313,11 +338,15 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
-    scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
