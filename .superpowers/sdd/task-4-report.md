@@ -126,3 +126,100 @@ Final screenshots:
 - No release blocker remains.
 - The existing development-only `THREE.Clock` deprecation warning is outside the
   Task 4 motion integration and did not produce a runtime error.
+
+## Review fixes
+
+Date: 2026-07-24
+
+### Behavioral motion coverage
+
+- Replaced the source-string motion contract test with
+  `landing-motion-integration.test.tsx`, a mounted React hook harness running in
+  `happy-dom`.
+- Added controlled GSAP, ScrollTrigger, and match-media fakes that execute the hook's
+  real desktop and reduced-motion branches.
+- The harness now verifies:
+  - exactly one pinned desktop hero timeline;
+  - exactly one unpinned, scrubbed route timeline;
+  - route setup from real per-path `getTotalLength()` values;
+  - normalized hero progress writes and render invalidation;
+  - reduced motion creates neither hero nor route timelines;
+  - final reduced-motion route offsets and cleared entrance transforms;
+  - match-media revert and inline route-style cleanup on unmount.
+- Retained one narrow static assertion proving semantic section content is not
+  CSS-hidden before JavaScript.
+- Added `happy-dom@20.11.1` as the only new development dependency.
+- Focused RED→GREEN:
+  - RED: the mounted cleanup checks failed until the fake correctly modeled GSAP
+    camelCase `clearProps` as CSS property names.
+  - GREEN: 3/3 mounted motion tests passed.
+
+### Typography and compact landscape
+
+- Split `.geoLabel` and `.chapterLabel`: real geographic metadata remains uppercase
+  and tracked; chapter labels are sentence case with normal tracking.
+- Raised genuine body copy to at least `1rem` with appropriate line height in:
+  - landmark stop descriptions;
+  - visitor-flow descriptions;
+  - operator capability descriptions;
+  - footer explanatory copy;
+  - short-landscape hero promise.
+- Audited the remaining sub-`1rem` landing text. It is limited to navigation,
+  wordmark, geographic/status/duration/route metadata, counters, and decorative
+  labels rather than body copy.
+- Split the short-landscape navigation rules:
+  - below 720px, compact mobile navigation remains active;
+  - at 720px and above, full navigation links and CTA return.
+- Refined short-height hero widths and display scale so readable 1rem copy and both
+  CTAs remain inside the opening composition.
+
+### Review browser audit
+
+- 568×320:
+  - compact nav;
+  - no header or hero collisions;
+  - no horizontal overflow;
+  - no visible target below 44×44px;
+  - hero actions y=217–261 within the 320px hero;
+  - pilot signal y=291–310 without intersecting the actions.
+- 667×375:
+  - compact nav;
+  - no header or hero collisions;
+  - no horizontal overflow;
+  - no visible target below 44×44px;
+  - hero actions y=228–272 and pilot signal y=346–365.
+- 812×375:
+  - full nav with zero pairwise item collisions;
+  - no horizontal overflow;
+  - no visible target below 44×44px;
+  - hero copy constrained before the rendered monument;
+  - hero actions and pilot signal do not intersect.
+- Desktop route regression:
+  - initial offsets `620/162/162/162px`;
+  - during scroll `137/0/26/62px`;
+  - exactly one pin spacer.
+- Reduced-motion regression:
+  - all route offsets `0px`;
+  - zero pin spacers;
+  - all seven section transforms `none`.
+
+Review screenshots:
+
+- `output/playwright/task4-review-568x320.png`
+- `output/playwright/task4-review-667x375.png`
+- `output/playwright/task4-review-812x375.png`
+
+### Review verification
+
+- `pnpm test -- landing-motion-integration.test.tsx LandingPage.test.tsx`
+  - 2 files passed; 8 tests passed.
+- `pnpm test`
+  - 9 files passed; 21 tests passed.
+- `pnpm exec tsc --noEmit`
+  - Passed.
+- `pnpm exec eslint src/features/landing/landing-motion-integration.test.tsx src/features/landing/LandingPage.test.tsx src/features/landing/useHeroScroll.ts src/features/landing/LandingPage.tsx --max-warnings=0`
+  - Passed.
+- `node /Users/admin/.agents/skills/impeccable/scripts/detect.mjs apps/web/src/features/landing/LandingPage.tsx apps/web/src/features/landing/landing.module.css apps/web/src/app/globals.css`
+  - Passed with zero findings.
+- `pnpm build`
+  - Passed; `/`, `/_not-found`, and `/experience/hadrian` were statically generated.

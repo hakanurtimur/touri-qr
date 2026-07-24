@@ -93,4 +93,30 @@ describe("LandingPage", () => {
     expect(scrollCueRule).toMatch(/min-width:\s*44px/);
     expect(scrollCueRule).toMatch(/min-height:\s*44px/);
   });
+
+  it("keeps chapter labels in sentence case and landing body copy at least one rem", () => {
+    const chapterLabelRule = cssRule(".chapterLabel");
+
+    expect(chapterLabelRule).toMatch(/letter-spacing:\s*normal/);
+    expect(chapterLabelRule).toMatch(/text-transform:\s*none/);
+
+    for (const selector of [
+      ".stopCopy p",
+      ".flowSteps p",
+      ".signalList dd",
+      ".footer p",
+    ]) {
+      expect(cssRule(selector), selector).toMatch(/font-size:\s*1rem/);
+    }
+
+    expect(stylesheet).toMatch(
+      /@media\s*\(orientation:\s*landscape\)\s*and\s*\(max-height:\s*520px\)[\s\S]*?\.heroPromise\s*\{[^}]*font-size:\s*1rem/,
+    );
+  });
+
+  it("only restores the full short-landscape navigation at a safe width", () => {
+    expect(stylesheet).toMatch(
+      /@media\s*\(orientation:\s*landscape\)\s*and\s*\(max-height:\s*520px\)\s*and\s*\(min-width:\s*720px\)/,
+    );
+  });
 });
