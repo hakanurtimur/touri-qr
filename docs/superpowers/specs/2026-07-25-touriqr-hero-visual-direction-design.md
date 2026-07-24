@@ -51,6 +51,12 @@ No visual treatment may shorten, paraphrase, replace, or subordinate this copy.
 
 ### Required Visual Evidence
 
+The primary place evidence must be an authentic, licensed photograph of real
+Antalya/Kaleiçi—not an illustration, generated image, 3D render, or stylized
+place reconstruction. Its landmark subject must be Hadrian Kapısı. Supporting
+graphic treatments may clarify the interface, but they must not replace or
+misrepresent this real-world photographic evidence.
+
 The hero visual must carry all of the following real evidence:
 
 - Hadrian Kapısı as the identified live-pilot landmark.
@@ -73,19 +79,41 @@ live proof, calls to action, and support line must remain the primary reading
 sequence. Place identity and historical evidence are secondary, and no
 destination navigation may compete with that sequence in the first frame.
 
-On mobile, the order is copy-first:
+On mobile, the first seven items below are a binding, exact reading order. They
+must not be combined, swapped, or displaced by support content, image
+evidence, navigation, or motion:
 
 1. Eyebrow.
 2. Headline.
 3. Product explanation.
 4. Access proof.
-5. Live proof.
-6. Primary and secondary calls to action.
-7. CTA support line.
-8. Hadrian Kapısı visual evidence and the restrained QR or mobile-browser cue.
+5. Primary CTA.
+6. Live proof.
+7. Secondary CTA.
 
-The access proof and calls to action must remain visible within the first
-mobile viewport.
+The CTA support line, then Hadrian Kapısı photographic evidence and the
+restrained QR or mobile-browser cue, follow those seven items. They may not
+reorder any of them.
+
+The access proof, primary CTA, live proof, and secondary CTA must remain
+visible within the first mobile viewport.
+
+### Binding Experience Guardrails
+
+- Use exactly one semantic `h1` for the approved hero headline; decorative
+  place labels and oversized display type must not create additional page-level
+  headings.
+- Every interactive control must have a clearly visible keyboard focus state.
+- All text and interactive states must meet WCAG AA readable contrast against
+  their rendered backgrounds, including photographic overlays.
+- Preserve native browser scroll; do not introduce scroll-jacking or input
+  interception that changes expected scrolling behavior.
+- When `prefers-reduced-motion: reduce` is active, present a complete static
+  composition with all essential copy, calls to action, and evidence visible;
+  motion may not be required to understand the product or reach an action.
+- Do not use Three.js, WebGL, or an equivalent real-time 3D runtime unless the
+  approved visual direction demonstrates that it adds material
+  product-understanding value beyond a photographic and HTML/CSS composition.
 
 ### Reuse Boundary
 
