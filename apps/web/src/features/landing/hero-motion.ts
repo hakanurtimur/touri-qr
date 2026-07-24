@@ -1,13 +1,14 @@
 export type Vector3Tuple = readonly [number, number, number];
+export type MutableVector3Tuple = [number, number, number];
 
 export type HeroPose = {
   camera: {
-    position: Vector3Tuple;
-    target: Vector3Tuple;
+    position: MutableVector3Tuple;
+    target: MutableVector3Tuple;
   };
   model: {
-    position: Vector3Tuple;
-    rotation: Vector3Tuple;
+    position: MutableVector3Tuple;
+    rotation: MutableVector3Tuple;
   };
 };
 
@@ -62,47 +63,65 @@ function interpolate(start: number, end: number, progress: number) {
   return Math.round(value * 1_000_000) / 1_000_000;
 }
 
-function interpolateVector(
+function interpolateVectorInto(
+  target: MutableVector3Tuple,
   start: Vector3Tuple,
   end: Vector3Tuple,
   progress: number,
-): Vector3Tuple {
-  return [
-    interpolate(start[0], end[0], progress),
-    interpolate(start[1], end[1], progress),
-    interpolate(start[2], end[2], progress),
-  ];
+): MutableVector3Tuple {
+  target[0] = interpolate(start[0], end[0], progress);
+  target[1] = interpolate(start[1], end[1], progress);
+  target[2] = interpolate(start[2], end[2], progress);
+
+  return target;
 }
 
-export function getHeroPose(progress: number): HeroPose {
+export function createHeroPose(): HeroPose {
+  return {
+    camera: {
+      position: [0, 0, 0],
+      target: [0, 0, 0],
+    },
+    model: {
+      position: [0, 0, 0],
+      rotation: [0, 0, 0],
+    },
+  };
+}
+
+export function writeHeroPose(target: HeroPose, progress: number): HeroPose {
   const clampedProgress = clampHeroProgress(progress);
   const easedProgress =
     clampedProgress * clampedProgress * (3 - 2 * clampedProgress);
 
-  return {
-    camera: {
-      position: interpolateVector(
-        START_POSE.camera.position,
-        END_POSE.camera.position,
-        easedProgress,
-      ),
-      target: interpolateVector(
-        START_POSE.camera.target,
-        END_POSE.camera.target,
-        easedProgress,
-      ),
-    },
-    model: {
-      position: interpolateVector(
-        START_POSE.model.position,
-        END_POSE.model.position,
-        easedProgress,
-      ),
-      rotation: interpolateVector(
-        START_POSE.model.rotation,
-        END_POSE.model.rotation,
-        easedProgress,
-      ),
-    },
-  };
+  interpolateVectorInto(
+    target.camera.position,
+    START_POSE.camera.position,
+    END_POSE.camera.position,
+    easedProgress,
+  );
+  interpolateVectorInto(
+    target.camera.target,
+    START_POSE.camera.target,
+    END_POSE.camera.target,
+    easedProgress,
+  );
+  interpolateVectorInto(
+    target.model.position,
+    START_POSE.model.position,
+    END_POSE.model.position,
+    easedProgress,
+  );
+  interpolateVectorInto(
+    target.model.rotation,
+    START_POSE.model.rotation,
+    END_POSE.model.rotation,
+    easedProgress,
+  );
+
+  return target;
+}
+
+export function getHeroPose(progress: number): HeroPose {
+  return writeHeroPose(createHeroPose(), progress);
 }

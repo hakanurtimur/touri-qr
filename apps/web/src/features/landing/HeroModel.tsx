@@ -1,20 +1,20 @@
 "use client";
 
 import { useGLTF } from "@react-three/drei";
-import { useFrame } from "@react-three/fiber";
-import { useEffect, useMemo, useRef, type RefObject } from "react";
+import { useEffect, useMemo, type RefObject } from "react";
 import {
   Group,
   Material,
   Mesh,
   type Object3D,
 } from "three";
-import { getHeroPose } from "./hero-motion";
+import type { HeroPose } from "./hero-motion";
 
 const HERO_MODEL_PATH = "/models/hadrian-gate.glb";
 
 type HeroModelProps = {
-  progressRef: RefObject<number>;
+  modelRef: RefObject<Group | null>;
+  pose: HeroPose;
 };
 
 function cloneMaterials(root: Object3D) {
@@ -43,8 +43,7 @@ function disposeClonedMaterials(root: Object3D) {
   });
 }
 
-export function HeroModel({ progressRef }: HeroModelProps) {
-  const modelRef = useRef<Group>(null);
+export function HeroModel({ modelRef, pose }: HeroModelProps) {
   const { scene } = useGLTF(HERO_MODEL_PATH);
   const clonedScene = useMemo(() => {
     const clone = scene.clone(true);
@@ -59,25 +58,11 @@ export function HeroModel({ progressRef }: HeroModelProps) {
     [clonedScene],
   );
 
-  useFrame(() => {
-    const model = modelRef.current;
-
-    if (!model) {
-      return;
-    }
-
-    const pose = getHeroPose(progressRef.current);
-    model.position.set(...pose.model.position);
-    model.rotation.set(...pose.model.rotation);
-  });
-
-  const initialPose = getHeroPose(0);
-
   return (
     <group
       ref={modelRef}
-      position={initialPose.model.position}
-      rotation={initialPose.model.rotation}
+      position={pose.model.position}
+      rotation={pose.model.rotation}
     >
       <primitive object={clonedScene} />
     </group>

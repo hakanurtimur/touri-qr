@@ -348,7 +348,7 @@
   height: 100% !important;
 }
 
-.heroAtmosphere:has(.heroExperience canvas) .gateSilhouette {
+.heroAtmosphere[data-webgl-ready="true"] .gateSilhouette {
   opacity: 0;
 }
 

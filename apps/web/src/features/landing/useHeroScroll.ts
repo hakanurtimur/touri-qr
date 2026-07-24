@@ -10,11 +10,13 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 type HeroScrollRefs = {
   boundaryRef: RefObject<HTMLDivElement | null>;
+  invalidateRef: RefObject<() => void>;
   progressRef: RefObject<number>;
 };
 
 export function useHeroScroll({
   boundaryRef,
+  invalidateRef,
   progressRef,
 }: HeroScrollRefs) {
   useGSAP(
@@ -35,6 +37,11 @@ export function useHeroScroll({
       );
       const media = gsap.matchMedia();
 
+      const writeProgress = (progress: number) => {
+        progressRef.current = clampHeroProgress(progress);
+        invalidateRef.current();
+      };
+
       const updateHeader = (progress: number) => {
         header?.setAttribute(
           "data-header-state",
@@ -53,7 +60,7 @@ export function useHeroScroll({
           defaults: { ease: "none" },
           onUpdate: () => {
             const progress = clampHeroProgress(timeline.progress());
-            progressRef.current = progress;
+            writeProgress(progress);
             updateHeader(progress);
           },
           scrollTrigger: {
@@ -113,7 +120,7 @@ export function useHeroScroll({
       media.add(
         "(min-width: 761px) and (prefers-reduced-motion: no-preference)",
         () => {
-          progressRef.current = 0;
+          writeProgress(0);
           updateHeader(0);
           createScrollTimeline({ pin: true, end: "+=120%" });
         },
@@ -122,14 +129,14 @@ export function useHeroScroll({
       media.add(
         "(max-width: 760px) and (prefers-reduced-motion: no-preference)",
         () => {
-          progressRef.current = 0;
+          writeProgress(0);
           updateHeader(0);
           createScrollTimeline({ pin: false, end: "bottom top" });
         },
       );
 
       media.add("(prefers-reduced-motion: reduce)", () => {
-        progressRef.current = 1;
+        writeProgress(1);
         updateHeader(1);
         gsap.set([copy, pilotSignal, header].filter(Boolean), {
           clearProps: "opacity,transform",
@@ -138,10 +145,10 @@ export function useHeroScroll({
 
       return () => {
         media.revert();
-        progressRef.current = 0;
+        writeProgress(0);
         header?.setAttribute("data-header-state", "hero");
       };
     },
-    { scope: boundaryRef },
+    { scope: boundaryRef, dependencies: [invalidateRef, progressRef] },
   );
 }

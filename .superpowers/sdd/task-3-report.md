@@ -1,6 +1,6 @@
 # Task 3 report — Cinematic client hero
 
-Status: **DONE_WITH_CONCERNS**
+Status: **DONE**
 
 ## Outcome
 
@@ -105,3 +105,115 @@ Browser verification:
 - Confirmed unrelated/untracked model, design, docs, and output files are not part of the commit.
 - The browser console has one upstream dependency warning: `THREE.Clock` is deprecated in favor of `THREE.Timer`. It originates from the current R3F/Three runtime rather than Task 3 application code; there are zero console errors and no user-visible failure.
 - `pnpm add` initially pruned Rolldown's Darwin ARM64 optional binding while relinking. The lockfile still declared it; `pnpm install --force` rematerialized the binding and all subsequent test/build commands passed.
+
+## Review fixes — readiness, failure containment, and demand rendering
+
+Two Important review findings were addressed in follow-up.
+
+### Focused TDD evidence
+
+RED:
+
+```text
+pnpm test -- src/features/landing/hero-motion.test.ts
+exit 1
+Test Files 1 failed (1)
+Tests 1 failed | 1 passed (2)
+TypeError: createHeroPose is not a function
+```
+
+The new test was added first and required:
+
+- exact midpoint interpolation at normalized progress `0.5`;
+- mutation of a caller-owned pose object;
+- preservation of the pose object and all four nested tuple identities.
+
+GREEN:
+
+```text
+pnpm test -- src/features/landing/hero-motion.test.ts
+exit 0
+Test Files 1 passed (1)
+Tests 2 passed (2)
+```
+
+`writeHeroPose(target, progress)` now mutates and returns one reusable target. The R3F runtime owns one pose and computes it once in the priority `-1` controller frame; the same values are applied to the model and camera. The duplicate per-frame allocation paths and redundant `camera.updateMatrixWorld()` call were removed.
+
+### Explicit readiness and failure behavior
+
+- The dynamic loading fallback no longer controls the spinner. `HeroExperienceClient` owns explicit `loading | ready | failed` state.
+- The spinner persists through dynamic Canvas mount and GLB suspension. Readiness is reported once, on the browser frame following the first R3F frame that contains the model.
+- The closest `[data-hero-scene-slot]` receives `data-webgl-ready="true"` only in `ready`; CSS hides the silhouette only for that attribute. The former `:has(canvas)` heuristic was removed.
+- A local React error boundary contains dynamic chunk, GLB, and R3F render errors. `failed` removes the spinner and readiness attribute while preserving the server HTML and CSS silhouette.
+- A WebGL preflight avoids mounting Canvas when neither WebGL2 nor WebGL is available.
+- The installed R3F `Canvas.fallback` was inspected before use. In `@react-three/fiber@9.6.1`, it is rendered unconditionally as the HTML children of `<canvas>` rather than as an availability-only branch, so it cannot safely fire an unavailable callback. The prop remains `null`; true unavailability is handled by the preflight and rendering failures by the local boundary.
+
+Browser state evidence:
+
+```text
+Delayed GLB, after Canvas mount:
+status=loading, ready=null, canvasCount=1, spinnerVisible=true,
+silhouetteOpacity=0.68
+
+After first model frame:
+status=ready, ready=true, spinnerVisible=false, silhouetteOpacity=0
+
+Aborted GLB:
+status=failed, ready=null, spinnerVisible=false, silhouetteOpacity=0.68,
+headline/main still present
+
+Unavailable WebGL:
+status=failed, ready=null, canvasCount=0, spinnerVisible=false,
+silhouetteOpacity=0.68, headline present
+```
+
+### Demand rendering and invalidation
+
+- Canvas now uses `frameloop="demand"`.
+- `DemandInvalidator` registers the Canvas `invalidate` function into the shared ref and clears it on unmount.
+- Every progress write—desktop/mobile match-media initialization, ScrollTrigger scrub updates, reduced motion, and cleanup—calls the registered invalidator.
+- Canvas registration also invalidates once, covering progress written before the Canvas chunk mounted.
+- GLB resolution still invalidates via R3F Suspense, and the controller handles the first model-bearing frame.
+
+Runtime evidence:
+
+```text
+Desktop before scroll:
+scrollY=0, status=ready, copyOpacity=1, header=hero
+
+Desktop after wheel 950:
+scrollY=950, heroTop=0, status=ready, copyOpacity=0.2388, header=compact
+
+Reduced motion:
+reduced=true, status=ready, ready=true, pinSpacers=0,
+inlinePosition="", copyOpacity=1
+```
+
+### Fresh follow-up verification
+
+```text
+pnpm test -- src/features/landing/hero-motion.test.ts \
+  src/features/landing/LandingPage.test.tsx
+exit 0 — 2 files passed, 5 tests passed
+
+pnpm test
+exit 0 — 7 files passed, 14 tests passed
+
+pnpm exec tsc --noEmit
+exit 0
+
+pnpm exec eslint \
+  src/features/landing/HeroExperienceClient.tsx \
+  src/features/landing/HeroCanvas.tsx \
+  src/features/landing/HeroModel.tsx \
+  src/features/landing/HeroCameraRig.tsx \
+  src/features/landing/useHeroScroll.ts \
+  src/features/landing/hero-motion.ts \
+  src/features/landing/hero-motion.test.ts
+exit 0 — no warnings
+
+pnpm build
+exit 0 — Next.js 16.2.10 production compile, TypeScript, and static prerender succeeded
+```
+
+The only remaining browser-console notice on successful runtime probes is the upstream `THREE.Clock` deprecation warning already documented above; there are no successful-path console errors.
