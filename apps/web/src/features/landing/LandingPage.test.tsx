@@ -36,6 +36,7 @@ describe("LandingPage", () => {
     expect(html.match(/<h1(?:\s|>)/g)).toHaveLength(1);
     expect(html).toContain("Antalya&#x27;yı okut. Hikâyenin içine gir.");
     expect(html).toContain("İlk canlı deneyim: Kaleiçi");
+    expect(html).not.toMatch(/heroCanvasLoading|data-hero-loading/);
     expect(html).toMatch(
       /<a\b[^>]*href="#ana-icerik"[^>]*>[\s\S]*?Ana içeriğe geç[\s\S]*?<\/a>/,
     );

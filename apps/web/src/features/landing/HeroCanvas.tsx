@@ -15,6 +15,7 @@ import { HeroCameraRig } from "./HeroCameraRig";
 import { HeroModel } from "./HeroModel";
 import type { HeroPose } from "./hero-motion";
 import { HERO_WEBGL_ATTRIBUTES } from "./hero-webgl";
+import { registerWebGLContextLoss } from "./hero-webgl-events";
 
 type HeroCanvasProps = {
   invalidateRef: RefObject<() => void>;
@@ -49,6 +50,21 @@ function DemandInvalidator({
       }
     };
   }, [invalidate, invalidateRef]);
+
+  return null;
+}
+
+function WebGLContextLossGuard({
+  onFailure,
+}: {
+  onFailure: () => void;
+}) {
+  const renderer = useThree((state) => state.gl);
+
+  useEffect(
+    () => registerWebGLContextLoss(renderer.domElement, onFailure),
+    [onFailure, renderer],
+  );
 
   return null;
 }
@@ -108,6 +124,7 @@ export default function HeroCanvas({
       </Suspense>
 
       <DemandInvalidator invalidateRef={invalidateRef} />
+      <WebGLContextLossGuard onFailure={onFailure} />
       <HeroCameraRig
         modelRef={modelRef}
         onFirstFrame={onReady}

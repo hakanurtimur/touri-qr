@@ -54,6 +54,7 @@ export default function HeroExperienceClient() {
   const invalidateRef = useRef<() => void>(noInvalidate);
   const pose = useMemo(() => writeHeroPose(createHeroPose(), 0), []);
   const [canRenderCanvas, setCanRenderCanvas] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
   const [status, setStatus] = useState<HeroStatus>("loading");
 
   const handleReady = useCallback(() => {
@@ -68,6 +69,8 @@ export default function HeroExperienceClient() {
 
   useEffect(() => {
     const availabilityFrame = window.requestAnimationFrame(() => {
+      setHydrated(true);
+
       if (probeWebGL2(document.createElement("canvas"))) {
         setCanRenderCanvas(true);
       } else {
@@ -113,8 +116,8 @@ export default function HeroExperienceClient() {
           />
         </HeroCanvasErrorBoundary>
       )}
-      {status === "loading" && (
-        <div className={styles.heroCanvasLoading}>
+      {hydrated && status === "loading" && (
+        <div className={styles.heroCanvasLoading} data-hero-loading>
           <span />
         </div>
       )}
