@@ -98,6 +98,38 @@ reorder any of them.
 The access proof, primary CTA, live proof, and secondary CTA must remain
 visible within the first mobile viewport.
 
+### Shared Mobile First-Frame Budget
+
+Every direction must prove the cultural place and the browser-delivery
+mechanism in a 375×812 CSS-pixel viewport at initial scroll position. The
+binding mobile order remains unchanged: support content may follow the seven
+items only after the secondary CTA, but it must not push all visual evidence
+below the fold. This is a layout acceptance criterion, not permission to
+shorten, hide, truncate, or defer approved copy.
+
+- Reserve no more than 48 px for the mobile header and use 16–20 px side
+  gutters (335–343 px usable content width).
+- From the top of the hero content through the bottom of the support line,
+  use no more than 480 px. Within that cap: the eyebrow and support line each
+  occupy one 20 px line box; the two-line `h1` occupies no more than 76 px;
+  the product explanation uses at most four 22 px lines at a minimum 16 px
+  font size; the access proof uses no more than 44 px; the live proof uses one
+  20 px line; each CTA is at least 44 px tall; and the combined remaining
+  group gaps and top inset are at most 52 px.
+- Begin the visual evidence within 8 px of the support line. In the remaining
+  first-frame area, show at least 180 px of an authentic, recognizable
+  Hadrian Kapısı photograph and a fully visible, legible relationship from a
+  photographed physical-stop target through a QR mark to a recognizable
+  browser endpoint. The target/QR/browser relationship may overlay the lower
+  edge of the photo or occupy an immediately adjacent 56–72 px signal band;
+  it may not rely on motion, hover, or a later scroll position.
+- The complete evidence ledger, archive index, metadata, and product symbols
+  may continue below that preview. At 375×812, acceptance requires the first
+  visual preview and both endpoints of the QR-to-browser relationship to be
+  visible before scrolling, while the approved copy remains complete,
+  untruncated, and in its binding order. Body copy must not fall below 16 px,
+  and CTA hit areas must not fall below 44 px.
+
 ### Binding Experience Guardrails
 
 - Use exactly one semantic `h1` for the approved hero headline; decorative
@@ -255,9 +287,14 @@ the binding order exactly: eyebrow, headline, product explanation, access
 proof, primary CTA, live proof, and secondary CTA. The support line follows.
 Only then does the tall Hadrian Kapısı crop appear, followed by one compact
 evidence ledger containing every required place label and the QR/browser cue.
-The ledger is not interleaved with the first seven items. The first viewport
-is tuned through compact spacing—not reduced type or missing content—so the
-access proof and both actions remain visible.
+The ledger is not interleaved with the first seven items. At 375×812, the
+shared first-frame budget places a minimum 180 px recognizable preview of the
+authentic Hadrian Kapısı crop immediately after the support line. Its
+physical-stop target, QR mark, and browser endpoint are fully visible in the
+same first-frame preview; the complete ledger labels and annotation rules
+continue below it. The first viewport is tuned through the bounded header,
+stack, and spacing budget—not reduced type or missing content—so the access
+proof, both actions, photograph, and QR-to-browser endpoints are visible.
 
 **Typography behavior.** The headline is the sole semantic `h1`, remains on
 the approved two lines, and uses a heavy display sans with a compact line box.
@@ -329,8 +366,12 @@ visual follows: Hadrian Kapısı at the top, the QR tile attached to a real
 architectural point, and the signal bending into a browser outline below it.
 The place-evidence rail closes the visual. The cue is repeated as a vertical
 mechanism rather than reduced to an illegible desktop thumbnail. The first
-viewport still contains the access proof and both actions; the visual begins
-after the required copy sequence.
+viewport uses the shared 375×812 budget: a minimum 180 px recognizable
+Hadrian Kapısı preview appears immediately after the support line, with the
+physical-stop target, QR tile, and browser-outline endpoint fully visible in
+that first-frame composite. The full evidence rail and its labels continue
+below the preview. The access proof and both actions remain visible without
+shrinking, hiding, or truncating approved copy.
 
 **Typography behavior.** The sole `h1` keeps the approved two-line wording in
 a broad, heavy sans with short measure and decisive line spacing. The product
@@ -403,8 +444,14 @@ explanation, access proof, primary CTA, live proof, and secondary CTA. The
 support line follows. The full-width photograph then appears as a separate
 block, followed by the archive index and the QR-to-browser drawer. The
 immersive desktop overlap is intentionally removed rather than forcing text
-onto a narrow image. The first viewport continues to expose the access proof
-and both actions.
+onto a narrow image. Under the shared 375×812 budget, the photograph begins
+immediately after the support line and exposes a minimum 180 px recognizable
+Hadrian Kapısı preview before scrolling; its photographed physical-stop
+target, QR mark, and browser-drawer endpoint are all visible in that preview.
+The archive index, full browser drawer content, and complete metadata continue
+below it. The first viewport continues to expose the access proof and both
+actions without reducing approved body copy below 16 px or CTA hit areas below
+44 px.
 
 **Typography behavior.** The single `h1` remains the dominant element within
 the opaque plate and keeps its two approved lines. The plate uses a strong
