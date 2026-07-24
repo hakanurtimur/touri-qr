@@ -140,6 +140,9 @@ shorten, hide, truncate, or defer approved copy.
   their rendered backgrounds, including photographic overlays.
 - Preserve native browser scroll; do not introduce scroll-jacking or input
   interception that changes expected scrolling behavior.
+- A pinned intro or sticky behavior is prohibited only when it locks, delays,
+  obscures, or reorders product comprehension. The selected hero remains in
+  normal document flow by default.
 - When `prefers-reduced-motion: reduce` is active, present a complete static
   composition with all essential copy, calls to action, and evidence visible;
   motion may not be required to understand the product or reach an action.
@@ -253,7 +256,8 @@ not a product screenshot, native-app screen, phone mockup, or unbuilt UI.
 
 The approved product sentence remains the primary explanation. Do not add a
 giant destination word, editorial cover lines, glass or blurred cards, beige
-paper texture, fake screens, Three.js, WebGL, pinned scenes, or scroll-jacking.
+paper texture, fake screens, Three.js, WebGL, or scroll-jacking. The selected
+hero remains in normal document flow by default.
 
 ### Exact Tokens
 
@@ -269,7 +273,6 @@ paper texture, fake screens, Three.js, WebGL, pinned scenes, or scroll-jacking.
   --hero-surface-strong: #f4efeb;
   --hero-focus: #005fcc;
   --hero-shadow-photo: 0 18px 48px rgb(48 20 12 / 16%);
-  --hero-shadow-control: 0 6px 18px rgb(48 20 12 / 14%);
   --hero-space-1: 4px;
   --hero-space-2: 8px;
   --hero-space-3: 12px;
@@ -297,6 +300,8 @@ paper texture, fake screens, Three.js, WebGL, pinned scenes, or scroll-jacking.
 
 Square geometry is intentional. Red is limited to the primary CTA, live dot,
 signal, QR frame, and small evidence accents. Do not set paragraphs in red.
+Controls are flat: no bordered interactive control may receive a decorative
+shadow, including the photo shadow.
 
 ### Typography
 
@@ -307,7 +312,7 @@ mandatory for Turkish. Do not use Bodoni or add a magazine-style display face.
 | Role | 375 px | 768 px | 1024 px | 1440 px | Weight | Tracking |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Eyebrow | 11/20 px | 12/20 px | 12/20 px | 12/20 px | 800 | 0.06em |
-| Sole `h1` | 36/38 px | 52/54 px | 42/46 px | 56/58 px | 800 | -0.045em |
+| Sole `h1` | 36/38 px | 52/54 px | 42/46 px | 56/58 px | 800 | -0.04em |
 | Product explanation | 16/22 px | 18/28 px | 17/26 px | 18/28 px | 500 | -0.01em |
 | Access proof | 11/16 px | 12/18 px | 12/18 px | 12/18 px | 800 | 0 |
 | CTA | 15/20 px | 15/20 px | 15/20 px | 15/20 px | 800 | -0.01em |
@@ -408,11 +413,28 @@ Ship source `/images/landing/hadrian-gate.jpg` (`1280×720px`) with:
 Expose `Fotoğraf: Joe Wallace · CC BY-SA 2.0` in the figure caption or its
 immediate credit link. Preserve metadata in optimized derivatives.
 
-Use source rectangle `x=0, y=0, width=1280, height=640` at 1024 px and above,
-displayed `648×324px` at 1440. At 768–1023 use
-`x=40, y=0, width=1200, height=640`. At 375–767 use
-`x=100, y=0, width=1080, height=600`, displayed `335×188px` at 375.
-Focal points are `50% 40%` desktop and `50% 42%` mobile.
+At 1024 px and above, use source rectangle
+`x=0, y=0, width=1280, height=640`; at 1440 display it as `648×324px`.
+The source target `x=1030, y=210` maps to approximately `x=522, y=106`
+using `x_display = x_source × 648 / 1280` and
+`y_display = y_source × 324 / 640`.
+
+At exactly 768 px, use source rectangle
+`x=64, y=0, width=1152, height=648`, displayed without distortion as
+`704×396px`. The same source target maps to approximately `x=590, y=128`
+using `x_display = (x_source - 64) × 704 / 1152` and
+`y_display = y_source × 396 / 648`.
+
+At 769–1023 use source rectangle `x=40, y=0, width=1200, height=640`.
+Map the target through that aspect-preserving source-to-display transform for
+the rendered photo; do not reuse the exact 768 coordinate field outside its
+breakpoint.
+
+At 375–767 use source rectangle `x=100, y=0, width=1070, height=600`,
+displayed `335×188px` at 375. The source target maps to approximately
+`x=291, y=66` using `x_display = (x_source - 100) × 335 / 1070` and
+`y_display = y_source × 188 / 600`. Focal points are `50% 40%` desktop and
+`50% 42%` mobile.
 
 Use exactly `filter: saturate(0.82) contrast(0.94) brightness(0.98)`. Crop and
 normalization are the only permitted edits. Do not remove people or the yellow
@@ -443,13 +465,26 @@ coordinate system is `648×520`:
 At 1024–1439 scale the coordinate field to visual width, but keep target
 `24px`, stroke `3px`, QR `56px`, and browser `152×76px`.
 
+At exactly 768 px the visual field is `704×476`:
+
+- photo: `x=0, y=0, width=704, height=396`, using the exact undistorted
+  `1152×648` source crop specified above;
+- target center: `x=590, y=128`, a `24px` white disc with `3px` red ring and
+  `4px` red center;
+- QR tile: `x=304, y=404, width=64, height=64`;
+- browser: `x=64, y=400, width=200, height=72`;
+- `3px` connector: target → `(590,372)` → QR right midpoint `(368,436)` →
+  QR left midpoint `(304,436)` → browser right midpoint `(264,436)`;
+- signal band: `x=0, y=396, width=704, height=80`; evidence rail starts at
+  `y=476`.
+
 At 375×812 the visual field is `335×260`:
 
 - photo: `x=0, y=0, width=335, height=188`;
-- target center: `x=269, y=66`, same `24px` target;
+- target center: `x=291, y=66`, same `24px` target;
 - QR: `x=136, y=196, width=56, height=56`;
 - browser: `x=0, y=196, width=120, height=56`;
-- `3px` connector: target → `(269,180)` → QR right midpoint `(192,224)` →
+- `3px` connector: target → `(291,180)` → QR right midpoint `(192,224)` →
   QR left midpoint `(136,224)` → browser right midpoint `(120,224)`;
 - signal band: `x=0, y=188, width=335, height=72`;
 - evidence rail starts at `y=260`, below the binding first-frame proof.
@@ -498,8 +533,10 @@ actionable first.
 - Target registers for `180ms`; signal draws for `360ms` after `120ms`; three
   browser symbols fade for `180ms` at `60ms` intervals. Play once.
 - Below-fold continuation enters once at `IntersectionObserver` threshold
-  `0.18` over `360ms`. Never intercept, smooth by script, lock, pin, or scrub
-  native scroll.
+  `0.18` over `360ms`. Preserve native scroll; never intercept or lock it. A
+  pinned intro or sticky behavior is prohibited only when it locks, delays,
+  obscures, or reorders product comprehension; this hero uses normal flow by
+  default.
 - With `prefers-reduced-motion: reduce`, remove every animation, transition,
   opacity delay, stroke-dash offset, and transform. Copy, photo, connector, QR,
   browser, symbols, actions, and evidence render in final static positions on
