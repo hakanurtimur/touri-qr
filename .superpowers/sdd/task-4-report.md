@@ -1,6 +1,6 @@
 # Task 4 report — responsive motion and visual polish
 
-Status: complete  
+Status: complete
 Date: 2026-07-24
 
 ## Before audit
