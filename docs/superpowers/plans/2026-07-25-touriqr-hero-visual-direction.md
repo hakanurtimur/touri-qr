@@ -99,9 +99,15 @@ Expected: every approved proof phrase appears in the new specification.
   2. headline,
   3. product explanation,
   4. access proof,
-  5. primary and secondary actions,
-  6. support line,
-  7. live-pilot visual evidence.
+  5. primary action,
+  6. live Kaleiçi proof,
+  7. secondary action,
+  8. support line,
+  9. live-pilot visual evidence and QR-to-browser cue.
+- [ ] Preserve the approved 375×812 first-frame budget: complete copy and
+  actions remain untruncated while at least 180 px of authentic Hadrian Kapısı
+  photography and the physical-stop → QR → browser relationship are visible
+  before scrolling.
 - [ ] Define named design tokens for background, foreground, accent, muted text, lines, surfaces, shadows, spacing, radii, and type scale.
 - [ ] Define photography art direction, required source/credit metadata, desktop/mobile crops, focal point, and fallback behavior.
 - [ ] Define the QR/mobile-browser cue with enough specificity to implement it without inventing a fake native application.
