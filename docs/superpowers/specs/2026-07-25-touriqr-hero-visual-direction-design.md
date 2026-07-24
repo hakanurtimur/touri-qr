@@ -1,7 +1,7 @@
 # TouriQR Hero Visual Direction Design
 
 Date: 2026-07-25  
-Status: Immutable brief established
+Status: Approved visual direction
 
 ## Immutable Brief
 
@@ -223,366 +223,328 @@ This diagnosis is limited to browser evidence observed at 1440×900 desktop and
 - At desktop width, the crowded fold and competing destination rail dilute the
   primary action's prominence even though the action is present.
 
-## Direction Exploration — Awaiting User Decision
+## Direction Decision Record
 
-The following directions are comparable explorations, not approved or
-normative designs. Each uses the exact approved copy, evidence, and hierarchy
-from the immutable brief. No direction introduces a native-app screen, a
-fictional product screen, or a destination beyond the live Kaleiçi proof.
+On 2026-07-25 the user selected **Mediterranean Signal**. It is the only
+normative direction. Its red path makes the real-stop → QR → browser
+relationship legible, preserves the requested bold red/white cultural energy,
+survives the binding mobile order, and can ship with the licensed photograph
+already in the repository.
 
-All three share a limestone-white, near-black, and assertive red visual
-language. Red must perform a specific job—marking the scan path, live state, or
-historical annotation—rather than acting as a generic magazine accent. The
-compositions are distinguished by spatial logic, not palette:
+- `Editorial Artifact` is rejected: its replacement-photo dependency and
+  museum-ledger treatment risk beige heritage nostalgia and generic magazine
+  styling.
+- `Living Archive` is rejected: its full-stage image and layered drawer depend
+  too heavily on a stronger photograph and risk tourism-campaign styling or
+  glass-card UI.
 
-- `Editorial Artifact` pairs a monumental architectural fragment with an
-  evidence ledger.
-- `Mediterranean Signal` makes the physical-stop-to-browser transition the
-  compositional spine.
-- `Living Archive` makes the authentic place photograph the environment and
-  reveals context through a disciplined interface layer.
+These names and reasons are decision history only. Do not implement or combine
+either rejected direction with Mediterranean Signal.
 
-In every direction, the product explanation remains a prominent text block
-and is never delegated to icons, motion, or photography. The restrained
-product cue uses a QR mark, recognizable browser chrome, and three simple
-symbols—a dimensional form, route line, and contextual-guide marker—whose
-meaning is supplied by the adjacent immutable product explanation. It does not
-depict or promise an unsupported product interface.
+## Normative Direction — Mediterranean Signal
 
-The available `hadrian-gate.jpg` is authentic and licensed source material,
-but it is not an ideal hero photograph. Its high-saturation midday treatment,
-foreground flowers, small figures, and yellow vehicle compete with the
-landmark. The crop requirements below therefore state honestly whether this
-asset is usable or whether a stronger authentic, licensed photograph is a
-production requirement. Any replacement must still depict the real Hadrian
-Kapısı and carry source and credit metadata.
+### Principle and Exclusions
 
-`Editorial Artifact` and `Living Archive` are conditional explorations: if
-their required replacement photograph has not been sourced and verified when
-the user makes the direction decision, they must be excluded from approval
-rather than implemented with an invented or unsupported substitute.
+Show one causal transfer: a real stop at Hadrian Kapısı connects to a QR mark,
+then to a recognizable web-browser endpoint. Red is this product signal—not
+ornament, a route decoration, or a scan laser. The browser contains only
+generic chrome plus symbols for 3B story, route, and contextual guide. It is
+not a product screenshot, native-app screen, phone mockup, or unbuilt UI.
 
-### Direction A — Editorial Artifact
+The approved product sentence remains the primary explanation. Do not add a
+giant destination word, editorial cover lines, glass or blurred cards, beige
+paper texture, fake screens, Three.js, WebGL, pinned scenes, or scroll-jacking.
 
-**Design premise.** Hadrian Kapısı is treated as a monumental cultural
-artifact rather than a travel postcard. A warm paper field carries the
-platform story, while a tall architectural crop and a precise evidence ledger
-give the hero the authority of a contemporary museum object label. The result
-should feel authored and cultural without borrowing the familiar conventions
-of a fashion magazine cover.
+### Exact Tokens
 
-**Desktop composition.** On a 12-column layout, the approved copy sequence
-occupies columns 1–6. The photograph occupies columns 8–12 as a tall,
-near-silhouette architectural fragment that breaks the top and bottom bounds
-of an otherwise quiet field. Column 7 is a narrow red evidence ledger rather
-than empty decoration. It aligns `Hadrian Kapısı`,
-`Kaleiçi · Canlı rota`, `M.S. 130`, `Pamphylia`, `36.89° N`, and
-`30.70° E` to points on the photograph with fine rules. The QR/browser cue
-sits at the ledger's lower edge and reads left-to-right: landmark point, QR,
-then browser outline. The ledger is secondary to the copy block and never
-crosses it.
+```css
+:root {
+  --hero-bg: #fffdfb;
+  --hero-fg: #171311;
+  --hero-accent: #c81d25;
+  --hero-accent-hover: #a9161d;
+  --hero-muted: #625b56;
+  --hero-line: #d9d0ca;
+  --hero-surface: #ffffff;
+  --hero-surface-strong: #f4efeb;
+  --hero-focus: #005fcc;
+  --hero-shadow-photo: 0 18px 48px rgb(48 20 12 / 16%);
+  --hero-shadow-control: 0 6px 18px rgb(48 20 12 / 14%);
+  --hero-space-1: 4px;
+  --hero-space-2: 8px;
+  --hero-space-3: 12px;
+  --hero-space-4: 16px;
+  --hero-space-5: 20px;
+  --hero-space-6: 24px;
+  --hero-space-8: 32px;
+  --hero-space-10: 40px;
+  --hero-space-12: 48px;
+  --hero-space-16: 64px;
+  --hero-radius-control: 0px;
+  --hero-radius-photo: 0px;
+  --hero-radius-qr: 0px;
+  --hero-radius-browser: 2px;
+  --hero-z-base: 0;
+  --hero-z-photo: 10;
+  --hero-z-normalize: 20;
+  --hero-z-evidence: 30;
+  --hero-z-signal: 40;
+  --hero-z-browser: 50;
+  --hero-z-header: 60;
+  --hero-z-focus: 70;
+}
+```
 
-**Mobile stacking order.** The layout becomes a single paper column and keeps
-the binding order exactly: eyebrow, headline, product explanation, access
-proof, primary CTA, live proof, and secondary CTA. The support line follows.
-Only then does the tall Hadrian Kapısı crop appear, followed by one compact
-evidence ledger containing every required place label and the QR/browser cue.
-The ledger is not interleaved with the first seven items. At 375×812, the
-shared first-frame budget places a minimum 180 px recognizable preview of the
-authentic Hadrian Kapısı crop immediately after the support line. Its
-physical-stop target, QR mark, and browser endpoint are fully visible in the
-same first-frame preview; the complete ledger labels and annotation rules
-continue below it. The first viewport is tuned through the bounded header,
-stack, and spacing budget—not reduced type or missing content—so the access
-proof, both actions, photograph, and QR-to-browser endpoints are visible.
+Square geometry is intentional. Red is limited to the primary CTA, live dot,
+signal, QR frame, and small evidence accents. Do not set paragraphs in red.
 
-**Typography behavior.** The headline is the sole semantic `h1`, remains on
-the approved two lines, and uses a heavy display sans with a compact line box.
-The body uses a highly readable sans. Metadata uses a tabular or monospaced
-companion only at a size that remains AA-readable. Red may emphasize rules,
-the live marker, and one line of the headline, but the hierarchy must come
-from scale and spacing rather than alternating typefaces. The direction does
-not assume an unlicensed display font.
+### Typography
 
-**Image crop.** The desired crop isolates one complete arch and its column as
-a vertical limestone form with enough negative space for annotation rules.
-The current 1280×720 photograph cannot supply that crop at production quality
-without enlarging distractions or cutting the landmark into an ambiguous
-detail. A stronger authentic, licensed Hadrian Kapısı photograph—preferably a
-calmer oblique or frontal vertical frame—is therefore required before this
-direction can ship. The current image is suitable only for rough concept
-validation.
+Use `Manrope` through `next/font/google`, subsets `latin` and `latin-ext`,
+`display: "swap"`, with the existing system-sans fallbacks. `latin-ext` is
+mandatory for Turkish. Do not use Bodoni or add a magazine-style display face.
 
-**Product cue.** A real QR mark is anchored to a small physical-stop target on
-the photograph. A single red rule leads to a minimal browser outline beside
-the dimensional-form, route, and contextual-guide symbols. The full immutable
-product explanation sits immediately to its left, so the cue clarifies the
-mechanism without becoming a mock product screen.
+| Role | 375 px | 768 px | 1024 px | 1440 px | Weight | Tracking |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Eyebrow | 11/20 px | 12/20 px | 12/20 px | 12/20 px | 800 | 0.06em |
+| Sole `h1` | 36/38 px | 52/54 px | 42/46 px | 56/58 px | 800 | -0.045em |
+| Product explanation | 16/22 px | 18/28 px | 17/26 px | 18/28 px | 500 | -0.01em |
+| Access proof | 11/16 px | 12/18 px | 12/18 px | 12/18 px | 800 | 0 |
+| CTA | 15/20 px | 15/20 px | 15/20 px | 15/20 px | 800 | -0.01em |
+| Live proof/support | 12/20 px | 13/20 px | 13/20 px | 13/20 px | 700/600 | 0 |
+| Evidence metadata | 11/16 px | 11/16 px | 11/16 px | 11/16 px | 700 | 0.04em |
 
-**CTA placement.** The primary action sits directly after the access-proof
-row; the live proof separates it from the secondary action exactly as required
-on mobile and remains part of that reading sequence on desktop. The support
-line sits beneath the action group. No CTA is placed over the image.
+Put one explicit `<br>` between `Şehri okut.` and
+`Hikâyenin içine gir.`; the headline must not wrap to a third line. This is
+the only semantic `h1`. Never uppercase immutable Turkish copy with CSS.
+Coordinates use tabular figures.
 
-**Motion concept.** After the copy is present, ledger rules extend from their
-labels to the architectural details, followed by one short red trace from the
-physical-stop target through the QR mark to the browser outline. The image may
-settle by a few pixels; it does not pan, pin, or delay the reading sequence.
+### Desktop Grid, Sizing, and Layers
 
-**Reduced-motion state.** The complete crop, ledger rules, QR-to-browser trace,
-copy, evidence, and actions render in their final positions on first paint.
-Nothing depends on sequencing to become legible or actionable.
+At 1440 px the shell is exactly `1320px` wide with `60px` margins, 12 equal
+`minmax(0, 1fr)` columns, and `24px` gaps. Copy occupies columns 1–5 with
+`max-width: 536px`; visual evidence occupies columns 7–12. Column 6 stays free
+for the signal transition. Product explanation has `max-width: 500px`; no copy
+overlays the photograph.
 
-**Principal tradeoff.** This is the most collectible and system-friendly
-direction, but its strongest idea depends on photography the current asset
-cannot support. Without the right architectural crop, the evidence ledger
-becomes mannered decoration and risks the generic editorial aesthetic the
-direction is meant to avoid.
+At 1024–1439 px the shell is `calc(100% - 64px)`, capped at `1320px`, with 12
+columns and `20px` gaps. Copy remains columns 1–5 and visual remains columns
+7–12. At 1024 px the copy group is `388px`; use the specified 42 px `h1`.
 
-### Direction B — Mediterranean Signal
+Desktop header height is `72px`. The hero uses normal document flow,
+`min-height: max(760px, calc(100svh - 72px))`, `padding-block: 48px`, and
+visible block overflow. It grows rather than clipping under zoom or short
+viewports. Copy is vertically centered. The visual reserves `480px` height at
+1024 px and `520px` at 1440 px.
 
-**Design premise.** The hero is organized around one visible transfer of
-meaning: a visitor stands at a real cultural stop, scans its QR, and opens a
-browser-based 3B story, route, and contextual guide. Place, interaction, and
-outcome are visible in one lateral read. Red is the signal itself, making the
-bold visual language proprietary to TouriQR's mechanism.
+Back-to-front layer order is: background z0 → photo z10 → normalization z20 →
+opaque evidence rail z30 → red path/target z40 → QR/browser z50 → header z60
+→ focus z70.
 
-**Desktop composition.** A 12-column split gives columns 1–5 to the immutable
-copy sequence and columns 7–12 to a contained, high-impact Hadrian Kapısı
-photograph. The gap between them is active: a red signal begins at a physical
-stop target within the photograph, passes through a small QR tile on the
-split boundary, and terminates in a slim browser-edge panel tucked partly into
-the copy side. The panel carries recognizable browser chrome and the three
-non-verbal product symbols, not a fabricated application interface. A compact
-place-evidence rail sits within the photo's opaque lower margin and contains
-`Hadrian Kapısı`, `Kaleiçi · Canlı rota`, `M.S. 130`, `Pamphylia`,
-`36.89° N`, and `30.70° E`. This lateral chain makes the first-five-second
-read explicit: physical place → QR → browser → 3B story, route, contextual AI.
+### Copy, Actions, and DOM Order
 
-**Mobile stacking order.** The split collapses without changing the binding
-sequence: eyebrow, headline, product explanation, access proof, primary CTA,
-live proof, and secondary CTA, then the support line. A single composite
-visual follows: Hadrian Kapısı at the top, the QR tile attached to a real
-architectural point, and the signal bending into a browser outline below it.
-The place-evidence rail closes the visual. The cue is repeated as a vertical
-mechanism rather than reduced to an illegible desktop thumbnail. The first
-viewport uses the shared 375×812 budget: a minimum 180 px recognizable
-Hadrian Kapısı preview appears immediately after the support line, with the
-physical-stop target, QR tile, and browser-outline endpoint fully visible in
-that first-frame composite. The full evidence rail and its labels continue
-below the preview. The access proof and both actions remain visible without
-shrinking, hiding, or truncating approved copy.
+DOM and keyboard order is eyebrow → `h1` → product explanation → access proof
+→ primary CTA → live proof → secondary CTA → support line → visual evidence.
+The access proof is one `44px` row of three text spans separated by `1px`
+rules, not pills.
 
-**Typography behavior.** The sole `h1` keeps the approved two-line wording in
-a broad, heavy sans with short measure and decisive line spacing. The product
-explanation remains large enough to carry product understanding on its own.
-A compact utility face distinguishes the evidence rail, while numeric
-coordinates use tabular figures. The red live marker and signal create
-emphasis; oversized city type and magazine-style display labels are excluded.
+Primary and secondary CTAs are separate sibling links. Do not place them in a
+grouped CTA row because live proof must remain between them. Both links are
+`44px` high with `20px` horizontal padding. Primary is red with white text;
+secondary is transparent with near-black text and a `1px` near-black border.
+They size to their labels on desktop and use full content width on mobile.
 
-**Image crop.** The preferred frame shows all three arches clearly enough to
-identify Hadrian Kapısı while reserving a quiet edge for the stop target. The
-current photograph can support implementation because the split contains the
-image rather than demanding a full-bleed enlargement. It must be cropped above
-the foreground flowers, with the signal target kept away from the yellow
-vehicle and high-detail pedestrian area, and receive restrained color
-normalization rather than a filter that falsifies the place. A calmer,
-higher-resolution licensed frame would materially improve the result and
-should be sought, but it is not a prerequisite for validating or shipping the
-composition if the tested crop remains recognizably Hadrian Kapısı.
+### Reviewed 375×812 Budget
 
-**Product cue.** This direction gives the cue the clearest causal structure.
-The QR mark is visibly attached to the photographed place, and the red signal
-enters a browser outline rather than a phone-shaped native-app mockup. The
-dimensional-form, route, and contextual-guide symbols sit at the browser end
-and remain subordinate to the complete product sentence. The cue is compact
-enough to be supporting evidence, not the hero's dominant mockup.
+At exactly `375×812` CSS px the header occupies y=`0–48`. Hero gutters are
+`20px`, leaving `335px` width. Copy occupies y=`48–456`, exactly `408px`:
 
-**CTA placement.** The primary action follows the access proof and aligns with
-the beginning of the signal, visually linking action and mechanism. The live
-proof and secondary action complete the approved sequence below it. The
-support line remains attached to the action group, not to the QR tile. Neither
-action floats over photography.
+| Item | Height | Gap after |
+| --- | ---: | ---: |
+| Top inset | 8 px | — |
+| Eyebrow | 20 px | 4 px |
+| Two-line `h1` | 76 px | 8 px |
+| Four-line product explanation | 88 px | 8 px |
+| Access proof | 44 px | 8 px |
+| Primary CTA | 44 px | 4 px |
+| Live proof | 20 px | 4 px |
+| Secondary CTA | 44 px | 8 px |
+| Support line | 20 px | 0 px |
 
-**Motion concept.** Once all copy and controls are already visible, the
-physical-stop target resolves, the red signal travels through the QR tile, and
-the browser-end symbols register in a short three-beat sequence. The total
-enhancement is brief and plays once; there is no scroll lock, pinned stage, or
-cursor-following effect.
+The binding mobile order is:
 
-**Reduced-motion state.** The full red signal, QR tile, browser outline,
-symbols, copy, actions, and evidence rail appear statically on first paint.
-The visual relationship remains equally clear without animation.
+1. eyebrow;
+2. headline;
+3. product explanation;
+4. access proof;
+5. primary CTA;
+6. live Kaleiçi proof;
+7. secondary CTA;
+8. support line;
+9. live-pilot visual evidence and QR-to-browser cue.
 
-**Principal tradeoff.** The connecting signal must be geometrically precise.
-If it reads as a decorative swoosh, a route map, or a scan laser, the product
-story weakens. Responsive artwork and crop-specific anchor positions require
-careful implementation, but the composition does not require a new runtime or
-unsupported media.
+The required action order is specifically **primary CTA → live proof →
+secondary CTA**, not grouped CTAs.
 
-### Direction C — Living Archive
+The visual gap is y=`456–464` (`8px`). Authentic photo is y=`464–652`
+(`188px`). Signal band is y=`652–724` (`72px`). Therefore complete untruncated
+copy and actions, `188px` of recognizable Hadrian Kapısı, and both endpoints
+of the physical-stop → QR → browser relationship appear before scrolling,
+with `88px` safety remaining. The full evidence rail continues below y=`724`.
+Do not reduce type to preserve this budget at browser zoom above 100%.
 
-**Design premise.** The visitor encounters Hadrian Kapısı as a present,
-inhabited place, then sees its historical and product context revealed as an
-editorial interface. The photograph supplies immediacy; opaque white and red
-archive layers organize the platform story without placing essential text
-directly over a variable image.
+### Authentic Photograph, Crop, Credit, and Fallback
 
-**Desktop composition.** The authentic photograph fills the hero stage. An
-opaque limestone-white copy plate occupies the left 42–46 percent of the
-frame, with the full approved reading sequence inside it. On the right, a
-vertical red archive index aligns to the gate's masonry and carries
-`Hadrian Kapısı`, `Kaleiçi · Canlı rota`, `M.S. 130`, `Pamphylia`,
-`36.89° N`, and `30.70° E`. A small QR target sits on a calm architectural
-surface; a short connector opens into an opaque browser drawer at the lower
-right containing recognizable browser chrome and the three product symbols.
-No required text sits on an unprotected photographic area.
+Ship source `/images/landing/hadrian-gate.jpg` (`1280×720px`) with:
 
-**Mobile stacking order.** The copy plate becomes the top of a normal document
-flow and preserves the exact binding sequence: eyebrow, headline, product
-explanation, access proof, primary CTA, live proof, and secondary CTA. The
-support line follows. The full-width photograph then appears as a separate
-block, followed by the archive index and the QR-to-browser drawer. The
-immersive desktop overlap is intentionally removed rather than forcing text
-onto a narrow image. Under the shared 375×812 budget, the photograph begins
-immediately after the support line and exposes a minimum 180 px recognizable
-Hadrian Kapısı preview before scrolling; its photographed physical-stop
-target, QR mark, and browser-drawer endpoint are all visible in that preview.
-The archive index, full browser drawer content, and complete metadata continue
-below it. The first viewport continues to expose the access proof and both
-actions without reducing approved body copy below 16 px or CTA hit areas below
-44 px.
+- title: `Hadrian's Gate, Antalya`;
+- photographer: `Joe Wallace`;
+- license: `CC BY-SA 2.0`;
+- source:
+  `https://commons.wikimedia.org/wiki/File:Hadrian%27s_Gate.jpg`;
+- license URL: `https://creativecommons.org/licenses/by-sa/2.0/`;
+- local record: `/photo-credits.txt`.
 
-**Typography behavior.** The single `h1` remains the dominant element within
-the opaque plate and keeps its two approved lines. The plate uses a strong
-display sans plus a restrained utility face for archive metadata; it avoids
-the high-contrast serif, pull-quote, and cover-line vocabulary of generic
-editorial layouts. Red is reserved for the live index, QR connection, and
-drawer edge. All copy retains AA contrast independent of the photograph.
+Expose `Fotoğraf: Joe Wallace · CC BY-SA 2.0` in the figure caption or its
+immediate credit link. Preserve metadata in optimized derivatives.
 
-**Image crop.** This direction requires a wide, high-resolution frame with
-clear landmark identity, controlled highlights, and calm zones around the
-right-side archive index and QR target. The current image's flowers, vehicle,
-people, saturated sky, and deep local contrast remain conspicuous when
-enlarged to an immersive stage. A stronger authentic, licensed Hadrian Kapısı
-photograph is therefore required before this direction can ship; the present
-asset may be used only to test plate proportions and fallback behavior.
+Use source rectangle `x=0, y=0, width=1280, height=640` at 1024 px and above,
+displayed `648×324px` at 1440. At 768–1023 use
+`x=40, y=0, width=1200, height=640`. At 375–767 use
+`x=100, y=0, width=1080, height=600`, displayed `335×188px` at 375.
+Focal points are `50% 40%` desktop and `50% 42%` mobile.
 
-**Product cue.** The QR target belongs to the photographed masonry, and its
-short red connector terminates in a fully opaque browser drawer. The drawer
-shows browser identity and the dimensional-form, route, and contextual-guide
-symbols only. It is not a screenshot, simulated app, or interactive control.
-The immutable product explanation remains visible in the copy plate.
+Use exactly `filter: saturate(0.82) contrast(0.94) brightness(0.98)`. Crop and
+normalization are the only permitted edits. Do not remove people or the yellow
+vehicle, use generative fill, replace sky, warp, relight, reconstruct, or
+otherwise change the landmark. Anchor the target to quiet right masonry at
+source coordinate `x=1030, y=210`, away from the vehicle and pedestrians.
 
-**CTA placement.** Both actions remain inside the opaque copy plate. The
-primary action follows the access proof, then the live proof and secondary
-action follow in the approved sequence. The support line closes the group.
-No action is positioned in the photograph or browser drawer.
+Image alt is `Hadrian Kapısı’nın üç kemerli taş cephesi, Kaleiçi, Antalya.`
+On failure, retain reserved dimensions and show an opaque white fallback
+reading `Hadrian Kapısı · Görsel yüklenemedi`; keep metadata and the browser
+cue, and never substitute generated imagery. The fallback is operable but
+fails visual-proof acceptance until the authentic image loads.
 
-**Motion concept.** The image is present immediately. After the copy plate is
-stable, the archive index and browser drawer reveal with short, masked
-translations that follow the masonry lines; the QR connector resolves last.
-There is no background zoom, parallax requirement, scroll interception, or
-motion-dependent disclosure.
+### Exact Signal, QR, and Browser Geometry
 
-**Reduced-motion state.** The photograph, opaque plate, archive index,
-browser drawer, connector, copy, actions, and all required evidence render in
-their final states immediately.
+Use semantic HTML plus one inline SVG path—never canvas. At 1440 px the visual
+coordinate system is `648×520`:
 
-**Principal tradeoff.** This direction delivers the strongest sense of place
-but is the most dependent on image quality and art direction. On mobile its
-signature immersion necessarily becomes a conventional stacked layout, and
-an insufficient photograph would make the entire hero feel like a tourism
-campaign rather than a differentiated cultural platform.
+- photo: `x=0, y=0, width=648, height=324`;
+- target center: `x=522, y=106`, a `24px` white disc with `3px` red ring and
+  `4px` red center;
+- QR tile: `x=280, y=292, width=64, height=64`;
+- browser: `x=64, y=282, width=176, height=84`;
+- `3px` connector: target → `(522,260)` → QR right midpoint `(344,324)` →
+  QR left midpoint `(280,324)` → browser right midpoint `(240,324)`;
+- evidence rail: `x=0, y=412, width=648, height=72`.
 
-## Comparative Scorecard
+At 1024–1439 scale the coordinate field to visual width, but keep target
+`24px`, stroke `3px`, QR `56px`, and browser `152×76px`.
 
-Scores use a 1–5 scale, where 5 is strongest. For `Implementation risk`, a
-higher score means lower delivery risk and fewer unsupported dependencies.
-First-five-second comprehension is treated as a gate rather than merely one
-factor in an average: the physical place → QR → browser-based 3B story, route,
-and contextual AI chain must be understandable before atmosphere can be
-considered successful.
+At 375×812 the visual field is `335×260`:
 
-| Criterion | Editorial Artifact | Mediterranean Signal | Living Archive |
-| --- | ---: | ---: | ---: |
-| First-five-second comprehension | 4 | 5 | 4 |
-| Emotional place quality | 4 | 4 | 5 |
-| Product differentiation | 4 | 5 | 4 |
-| Mobile resilience | 4 | 5 | 3 |
-| Implementation risk | 2 | 4 | 2 |
-| Future-destination extensibility | 5 | 5 | 4 |
-| **Total** | **23/30** | **28/30** | **22/30** |
+- photo: `x=0, y=0, width=335, height=188`;
+- target center: `x=269, y=66`, same `24px` target;
+- QR: `x=136, y=196, width=56, height=56`;
+- browser: `x=0, y=196, width=120, height=56`;
+- `3px` connector: target → `(269,180)` → QR right midpoint `(192,224)` →
+  QR left midpoint `(136,224)` → browser right midpoint `(120,224)`;
+- signal band: `x=0, y=188, width=335, height=72`;
+- evidence rail starts at `y=260`, below the binding first-frame proof.
 
-### Score Rationale and Implementation Risk
+QR artwork validly encodes same-origin `/experience/hadrian`, error correction
+M, with a four-module white quiet zone. Do not add a logo or alter modules. It
+is supporting evidence; the primary CTA remains activation.
 
-**Editorial Artifact — 23/30.** The copy-first field and linear ledger make
-the mechanism clear, although the eye may initially read the composition as
-museum publishing before it reads it as a browser product. Monumental
-architecture gives strong place emotion, and the ledger is a differentiated,
-repeatable device for future destinations. It stacks predictably on mobile.
-Its risk score is low because the central crop cannot be produced convincingly
-from the current photograph; shipping quality depends on acquiring a stronger
-licensed source and keeping the annotations from becoming generic editorial
-ornament.
+The browser is opaque white with a `1px` near-black border. Its `18px` top
+strip has three `4px` circles and a neutral address line labeled `web`; its
+body contains only line symbols for dimensional form, route, and contextual
+guide. It has no content cards, controls, map, navigation, or fake data.
+Visible `Tarayıcıda açılır` text identifies it as browser-based. The cue is
+non-interactive and `aria-hidden="true"`; adjacent visually hidden text reads
+`Fiziksel duraktaki QR kod, TouriQR deneyimini telefon tarayıcısında açar.`
 
-**Mediterranean Signal — 28/30.** It is the only direction whose composition
-itself explains the full physical-place-to-digital-outcome chain, so it leads
-both comprehension and product differentiation. The contained photograph is
-slightly less immersive than `Living Archive`, but it keeps Hadrian Kapısı
-legible and gives product evidence equal authority. The lateral signal becomes
-a clear vertical mechanism on mobile and can be re-anchored to any future
-licensed destination photograph. Its principal implementation risk is
-responsive anchor geometry; that is bounded HTML/CSS/SVG work and does not
-require a new photo, a fake interface, WebGL, or scroll choreography.
+Evidence rail order is exactly `Hadrian Kapısı` · `Kaleiçi · Canlı rota` ·
+`M.S. 130` · `Pamphylia` · `36.89° N` · `30.70° E`. It is opaque white with
+`1px` top/bottom lines. Mobile wraps it to two rows below the signal band and
+keeps metadata at `11px`.
 
-**Living Archive — 22/30.** The full-stage photograph creates the strongest
-emotional place quality, and the opaque plate protects copy clarity. The
-browser drawer still communicates the product, but immersion competes with
-the causal QR journey and loses much of its identity when stacked on mobile.
-It can extend to future destinations if each supplies sufficiently art-directed
-photography. Its low risk score reflects the required photo acquisition,
-crop-sensitive overlay system, and higher likelihood that a mediocre source
-turns the hero into an undifferentiated tourism image.
+### Breakpoint Contract
 
-## Recommendation
+| Breakpoint | Exact behavior |
+| --- | --- |
+| `<375px` | One column; `16px` gutters; `48px` header; natural height; 44px targets. Preserve order; no first-frame claim. |
+| `375px` | Apply the reviewed ledger: `20px` gutters, `408px` copy, `8px` visual gap, `188px` photo, `72px` signal band. |
+| `768px` | One column; `32px` gutters; `64px` header; content max `704px`; copy max `640px`; `32px` visual gap; `396px` photo; `80px` signal band. |
+| `1024px` | Switch to 12-column split; `32px` gutters; `20px` gaps; `72px` header; `760px` hero minimum; `480px` visual. |
+| `1440px` | Shell `1320px`; `60px` margins; `24px` gaps; `72px` header; `520px` visual; exact `648×520` geometry. |
 
-Proceed to user review with `Mediterranean Signal` as the recommended
-direction.
+Between breakpoints widths may be fluid, but type tokens, order, targets, crop
+for the interval, and cue endpoint sizes do not interpolate. Do not use
+`clamp()` for normative type. No width has a horizontal carousel or overflow.
 
-It best matches the approved landing narrative because it gives each layer a
-distinct job without changing their order: the copy names TouriQR as the
-expandable platform; the authentic Hadrian Kapısı image proves a physical live
-stop; the attached QR and signal show access; the browser endpoint makes the
-no-app delivery model visible; and the dimensional-form, route, and
-contextual-guide symbols resolve the promised 3B story, selectable route, and
-place-aware AI. `Kaleiçi · Canlı rota` remains evidence of the first working
-experience rather than a destination-scale brand.
+### Motion and Reduced Motion
 
-The direction also makes the desired bold red-and-white energy meaningful to
-TouriQR. Red is not a magazine accent, giant place word, or atmospheric
-overlay; it is the connective tissue between culture in the street and
-context in the browser. The composition can ship with the existing licensed
-photo after a disciplined crop and color normalization, while leaving a clear
-upgrade path to calmer authentic photography.
+Motion is progressive enhancement; server-rendered HTML is complete and
+actionable first.
 
-This recommendation is not approval. Task 3 must present all three directions
-to the user and stop for a direction decision before any production hero code
-or normative implementation specification is created.
+- Motion-safe copy may animate from `translateY(8px)`/opacity 0 over `420ms`,
+  easing `cubic-bezier(0.22, 1, 0.36, 1)`, with starts at
+  `0, 40, 80, 120, 160, 200, 240, 280ms` in DOM order.
+- Photo resolves from opacity `0.88` over `480ms`, same easing; no zoom, pan,
+  or parallax.
+- Target registers for `180ms`; signal draws for `360ms` after `120ms`; three
+  browser symbols fade for `180ms` at `60ms` intervals. Play once.
+- Below-fold continuation enters once at `IntersectionObserver` threshold
+  `0.18` over `360ms`. Never intercept, smooth by script, lock, pin, or scrub
+  native scroll.
+- With `prefers-reduced-motion: reduce`, remove every animation, transition,
+  opacity delay, stroke-dash offset, and transform. Copy, photo, connector, QR,
+  browser, symbols, actions, and evidence render in final static positions on
+  first paint.
 
-## Exploration Exclusions
+### Accessibility Acceptance
 
-The three directions intentionally exclude:
+- Exactly one `h1`; evidence uses `p`, `span`, `figcaption`, or `dl`.
+- WCAG 2.2 AA: normal text at least `4.5:1`, large text at least `3:1`;
+  essential text never sits on photography.
+- Every link is at least `44×44px`. Focus is a `3px --hero-focus` outline with
+  `3px` offset and is never clipped.
+- Keyboard and screen-reader order matches DOM: primary CTA → live proof →
+  secondary CTA, not grouped CTAs.
+- Decorative QR/browser SVG parts are hidden; the mechanism has adjacent
+  accessible text; the photo has meaningful alt.
+- At 200% zoom from 320 px upward: no horizontal overflow, overlap, hidden
+  copy, or trapped focus.
+- No critical copy, action, evidence, or explanation exists only in canvas,
+  images, CSS generated content, hover, or animation.
 
-- generated or reconstructed Hadrian Kapısı imagery;
-- unsupported or unlicensed place assets;
-- fictional native-app or browser-product screens;
-- essential copy or controls placed directly on variable photography;
-- an oversized destination word, destination rail, or live-looking planned
-  destinations;
-- QR marks used as pattern, ornament, or the dominant focal point;
-- hidden, animated-only, hover-only, or icon-only product explanation;
-- Three.js, WebGL, scroll-jacking, pinned cinematic intros, and motion required
-  for comprehension;
-- any rearrangement of the binding mobile sequence or removal of first-viewport
-  access proof and actions.
+### Performance Acceptance
+
+- Produce AVIF/WebP derivatives while retaining source and credit. Initial hero
+  image transfer is at most `180 KiB`; inline signal/QR/browser SVG at most
+  `8 KiB`.
+- Candidates are `480w`, `768w`, `1280w`; use
+  `sizes="(min-width: 1440px) 648px, (min-width: 1384px) 650px, (min-width: 1024px) calc((100vw - 84px) / 2), (min-width: 768px) 704px, calc(100vw - 40px)"`.
+- Preload only the selected candidate. Set `fetchpriority="high"`,
+  `decoding="async"`, explicit dimensions/aspect ratio, and no hero lazy-load.
+- Reserve photo, signal, evidence, button, and font line boxes in initial CSS.
+  Hero CLS is at most `0.05`; Lighthouse mobile LCP at most `2.5s`.
+- JavaScript failure leaves the complete static composition and working CTAs.
+  The hero needs no WebGL, Three.js, canvas, or autoplay media.
+
+## Approval Self-Review
+
+- [x] Mediterranean Signal alone is normative and status is approved.
+- [x] Exact copy and one-`h1` hierarchy are preserved.
+- [x] Mobile order is primary CTA → live proof → secondary CTA.
+- [x] The 375×812 ledger includes complete copy/actions, `188px` authentic
+  photo, QR, and browser endpoint before scrolling.
+- [x] Red/white mechanism excludes beige nostalgia, generic magazine styling,
+  destination type, glass cards, and fake screens.
+- [x] Licensed photo ships with only crop/normalization; no reconstruction.
+- [x] Browser delivery is explicit; no native app is implied.
+- [x] Tokens, breakpoints, focal points, geometry, motion, reduced motion,
+  accessibility, credit/fallback, and performance are exact.
