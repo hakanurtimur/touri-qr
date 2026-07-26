@@ -140,14 +140,38 @@ describe("HeroSection", () => {
       resolve(process.cwd(), "src/features/landing/hero.module.css"),
       "utf8",
     );
+    const baseDock = getCssBlock(css, ".valueDock");
     const baseQr = getCssBlock(css, ".qrWindow");
+    const baseQrImage = getCssBlock(css, ".qrWindow img");
     const fallback = getCssBlock(css, ".qrFallback");
+    const intermediate = getCssBlock(css, "@media (min-width: 600px)");
     const desktop = getCssBlock(css, "@media (min-width: 900px)");
 
-    expect(baseQr).toMatch(/width:\s*96px/);
-    expect(baseQr).toMatch(/height:\s*96px/);
+    expect(baseQrImage).toMatch(/width:\s*96px/);
+    expect(baseQrImage).toMatch(/height:\s*96px/);
+    expect(baseQr).toMatch(/width:\s*104px/);
+    expect(baseQr).toMatch(/height:\s*104px/);
+    expect(baseQr).toMatch(/padding:\s*4px/);
+    expect(baseDock).toMatch(
+      /grid-template-columns:\s*minmax\(0,\s*1fr\)/,
+    );
+    expect(intermediate).toMatch(
+      /\.valueDock\s*\{[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\)\s+minmax\(140px,\s*160px\)\s+minmax\(0,\s*1fr\)/,
+    );
+    expect(intermediate).toMatch(
+      /\.exchangeSignal\s*\{[\s\S]*?grid-template-columns:\s*1fr\s+minmax\(120px,\s*140px\)\s+1fr[\s\S]*?gap:\s*7px/,
+    );
     expect(desktop).toMatch(
-      /\.qrWindow\s*\{[\s\S]*?width:\s*112px[\s\S]*?height:\s*112px/,
+      /\.valueDock\s*\{[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1\.1fr\)\s+minmax\(160px,\s*180px\)\s+minmax\(0,\s*0\.9fr\)/,
+    );
+    expect(desktop).toMatch(
+      /\.exchangeSignal\s*\{[\s\S]*?grid-template-columns:\s*1fr\s+minmax\(128px,\s*148px\)\s+1fr[\s\S]*?gap:\s*10px/,
+    );
+    expect(desktop).toMatch(
+      /\.qrWindow\s+img\s*\{[\s\S]*?width:\s*112px[\s\S]*?height:\s*112px/,
+    );
+    expect(desktop).toMatch(
+      /\.qrWindow\s*\{[\s\S]*?width:\s*120px[\s\S]*?height:\s*120px/,
     );
     expect(fallback).toMatch(/display:\s*inline-flex/);
     expect(fallback).toMatch(/align-items:\s*center/);

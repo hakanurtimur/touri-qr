@@ -234,6 +234,7 @@
   bottom: calc(46px + env(safe-area-inset-bottom));
   left: max(18px, env(safe-area-inset-left));
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   padding: 16px;
   border-top: 2px solid var(--bougainvillea);
@@ -316,8 +317,9 @@
 .qrWindow {
   position: relative;
   display: grid;
-  width: 96px;
-  height: 96px;
+  width: 104px;
+  height: 104px;
+  padding: 4px;
   place-items: center;
   background: #fff;
   color: inherit;
@@ -371,8 +373,8 @@
 
 .qrWindow img {
   display: block;
-  width: 88px;
-  height: 88px;
+  width: 96px;
+  height: 96px;
 }
 
 .sequence,
@@ -411,7 +413,10 @@
     right: max(32px, env(safe-area-inset-right));
     bottom: calc(44px + env(safe-area-inset-bottom));
     left: max(32px, env(safe-area-inset-left));
-    grid-template-columns: minmax(0, 1fr) 76px minmax(0, 1fr);
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(140px, 160px)
+      minmax(0, 1fr);
     gap: 18px;
     align-items: center;
     padding: 20px;
@@ -423,13 +428,13 @@
   }
 
   .qrWindow {
-    width: 104px;
-    height: 104px;
+    width: 112px;
+    height: 112px;
   }
 
   .qrWindow img {
-    width: 96px;
-    height: 96px;
+    width: 104px;
+    height: 104px;
   }
 
   .valueDock h2 {
@@ -521,7 +526,10 @@
     right: max(clamp(36px, 4vw, 64px), env(safe-area-inset-right));
     bottom: calc(62px + env(safe-area-inset-bottom));
     left: max(clamp(36px, 4vw, 64px), env(safe-area-inset-left));
-    grid-template-columns: minmax(0, 1.1fr) 112px minmax(0, 0.9fr);
+    grid-template-columns:
+      minmax(0, 1.1fr)
+      minmax(160px, 180px)
+      minmax(0, 0.9fr);
     gap: clamp(20px, 2.4vw, 38px);
     min-height: 154px;
     padding: 22px clamp(22px, 2.4vw, 38px);
@@ -553,13 +561,13 @@
   }
 
   .qrWindow {
-    width: 112px;
-    height: 112px;
+    width: 120px;
+    height: 120px;
   }
 
   .qrWindow img {
-    width: 104px;
-    height: 104px;
+    width: 112px;
+    height: 112px;
   }
 
   .sequence {
