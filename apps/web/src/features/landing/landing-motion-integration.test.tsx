@@ -158,9 +158,13 @@ const motionFakes = vi.hoisted(() => {
   };
 
   const scrollTrigger = {
-    create: vi.fn(() => ({
-      kill: vi.fn(),
-    })),
+    create: vi.fn((config: { trigger?: Element }) => {
+      void config;
+
+      return {
+        kill: vi.fn(),
+      };
+    }),
   };
 
   return {
