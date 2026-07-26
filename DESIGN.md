@@ -74,6 +74,20 @@ The color strategy is restrained: graphite and limestone dominate; cyan, gold, a
 - Pilot atlas: a vertical route line with four active stops and two expansion stops clearly labeled as extending the platform.
 - Operator section: capability statements only; no invented counts, ratings, or completion percentages.
 
+## Dashboard Surface
+
+The Hotel Intelligence dashboard is intentionally denser than the cinematic
+landing. It uses the official dark-surface TouriQR logo in its sidebar and the
+light-surface logo in its compact mobile top bar. Dashboard coral and focus
+states consume the shared `--tq-coral` and `--tq-focus` tokens; the visual
+language remains a product workspace rather than a second landing page.
+
+Its information architecture stays Antalya-first, with Kaleiçi explicitly
+labeled as the sole prepared and measurable pilot. A guest-demo link can open
+the account-free flow, but local-device feedback never changes the dashboard's
+static fixtures or introduces live AI, revenue, booking, partner, GPS, or
+personal-profile claims.
+
 ## Responsive and Accessibility
 
 - Validate at 375, 768, 1024, and 1440 CSS pixels.

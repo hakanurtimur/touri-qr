@@ -4,7 +4,12 @@ This file is the persisted UI/UX Pro Max source of truth. Page overrides live un
 
 ## Product
 
-TouriQR is an Antalya-wide, account-free QR, 3D, and AI destination platform. Kaleiçi is the first live pilot.
+TouriQR is an Antalya-wide, account-free QR, 3D, and AI destination platform.
+Kaleiçi is the first prepared pilot.
+
+The operator dashboard uses static demo fixtures and a static AI simulation.
+Kaleiçi is the only prepared and measurable pilot; local-device guest feedback
+does not alter its dashboard data.
 
 ## Core Tokens
 
@@ -18,6 +23,17 @@ TouriQR is an Antalya-wide, account-free QR, 3D, and AI destination platform. Ka
 | Heritage route | `#D9A94E` |
 | Primary action | `#E75B42` |
 | Structural line | `#35424D` |
+
+## Brand Application
+
+- Use `TouriQRLogo` rather than a text-only wordmark. Choose the approved dark
+  or light surface asset for its background and retain the 120px minimum
+  horizontal lockup width.
+- Product dashboard coral and focus states use the shared `--tq-coral` and
+  `--tq-focus` tokens.
+- Keep the dashboard's compact analytical layout distinct from the cinematic
+  landing while preserving the same logo, focus treatment, and minimum 44px
+  interactive targets.
 
 ## Type
 

@@ -1,3 +1,6 @@
-.worktrees/
-.superpowers/
-output/3d-gen/reference-packs/
+.claude/
+.idea/
+.playwright-cli/
+output/playwright/
+output/creative-production/
+.superpowers/sdd/

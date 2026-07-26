@@ -10,11 +10,20 @@ web
 
 ## Users
 
-The primary audience is a visitor exploring Antalya on a phone, often outdoors, moving between physical places and looking for a fast, trustworthy experience without an account or app install. The secondary audience is a destination operator, tourism business, mentor, or jury member evaluating whether TouriQR can scale beyond one route and produce measurable engagement.
+The primary audience is a visitor exploring Antalya on a phone, often outdoors,
+moving between physical places and looking for a fast, trustworthy experience
+without an account or app install. The secondary audience is a hotel operator,
+destination business, mentor, or jury member evaluating the product's
+Antalya-wide decision context and the prepared Kaleiçi pilot.
 
 ## Product Purpose
 
-TouriQR turns QR touchpoints across Antalya into account-free, browser-based 3D and AI-guided destination experiences. The Kaleiçi collection is the first live pilot and proof of the platform, not the boundary of the product. Success means a visitor understands the offer in seconds, starts the pilot route, and can move from physical landmark to digital story without friction.
+TouriQR turns QR touchpoints across Antalya into account-free, browser-based
+3D and static-AI-guided destination experiences. The Kaleiçi collection is the
+first prepared and measurable pilot, not the boundary of the product. Success
+means a visitor understands the offer in seconds, starts the pilot route, and
+can move from physical landmark to digital story without friction; an operator
+can then examine transparently scoped demo signals without implying live data.
 
 ## Positioning
 
@@ -47,3 +56,15 @@ Do not resemble a generic Antalya travel brochure, a booking portal, a purple AI
 ## Accessibility & Inclusion
 
 Target WCAG 2.2 AA for contrast, keyboard access, focus visibility, semantic structure, and touch targets. Respect `prefers-reduced-motion` with a static camera composition and crossfades. Preserve native scrolling, page zoom, readable text sizing, and a complete HTML experience when WebGL is unavailable.
+
+## Demo Integrity and Routes
+
+- `/` presents both the Hotel Intelligence dashboard and the guest-demo entry.
+- `/hotel/demo-hotel/plan` is the account-free guest preference flow;
+  `/experience/kaleici` is its prepared Kaleiçi route.
+- `/dashboard/demo-hotel` is an Antalya-first operator demo. Its dataset is
+  static fixture data, and Kaleiçi is the only route described as prepared or
+  measurable.
+- The AI language describes a static simulation, not a live model. Feedback is
+  retained only on the visitor's device for the demo and does not create a
+  personal profile or update the dashboard metrics.
