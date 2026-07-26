@@ -19,6 +19,29 @@ const ALL_SHOWCASE_IMAGE_CANDIDATES = [
   ...SHOWCASE_PORTRAIT_CANDIDATES,
 ];
 
+function getCssBlock(css: string, marker: string) {
+  const markerIndex = css.indexOf(marker);
+
+  expect(markerIndex, `${marker} should be present`).toBeGreaterThanOrEqual(0);
+
+  const openingBrace = css.indexOf("{", markerIndex);
+  let depth = 0;
+
+  for (let index = openingBrace; index < css.length; index += 1) {
+    if (css[index] === "{") {
+      depth += 1;
+    } else if (css[index] === "}") {
+      depth -= 1;
+
+      if (depth === 0) {
+        return css.slice(openingBrace + 1, index);
+      }
+    }
+  }
+
+  throw new Error(`Unclosed CSS block for ${marker}`);
+}
+
 describe("HeroSection", () => {
   it("leads hotels to the dashboard while keeping guest onboarding and QR visible", () => {
     const html = renderToStaticMarkup(<HeroSection />);
@@ -110,5 +133,26 @@ describe("HeroSection", () => {
     expect(css).toMatch(
       /@media \(max-width: 374px\)[\s\S]*?\.valueDock p\s*\{[\s\S]*?font-size:\s*1rem/,
     );
+  });
+
+  it("keeps the dynamic QR scannable and its text fallback tappable", () => {
+    const css = readFileSync(
+      resolve(process.cwd(), "src/features/landing/hero.module.css"),
+      "utf8",
+    );
+    const baseQr = getCssBlock(css, ".qrWindow");
+    const fallback = getCssBlock(css, ".qrFallback");
+    const desktop = getCssBlock(css, "@media (min-width: 900px)");
+
+    expect(baseQr).toMatch(/width:\s*96px/);
+    expect(baseQr).toMatch(/height:\s*96px/);
+    expect(desktop).toMatch(
+      /\.qrWindow\s*\{[\s\S]*?width:\s*112px[\s\S]*?height:\s*112px/,
+    );
+    expect(fallback).toMatch(/display:\s*inline-flex/);
+    expect(fallback).toMatch(/align-items:\s*center/);
+    expect(fallback).toMatch(/justify-content:\s*center/);
+    expect(fallback).toMatch(/min-height:\s*44px/);
+    expect(fallback).toMatch(/padding:/);
   });
 });

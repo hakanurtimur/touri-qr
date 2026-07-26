@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import QRCode from "qrcode";
 import { NextRequest } from "next/server";
 import { describe, expect, it, vi } from "vitest";
@@ -11,6 +13,20 @@ vi.mock("qrcode", () => ({
 }));
 
 describe("demo QR", () => {
+  it("ships only the dynamic QR runtime dependency and no legacy generator script", () => {
+    const packageJson = JSON.parse(
+      readFileSync(resolve(process.cwd(), "package.json"), "utf8"),
+    ) as {
+      dependencies?: Record<string, string>;
+      devDependencies?: Record<string, string>;
+      scripts?: Record<string, string>;
+    };
+
+    expect(packageJson.dependencies).toHaveProperty("qrcode");
+    expect(packageJson.devDependencies).not.toHaveProperty("qrcode");
+    expect(packageJson.scripts).not.toHaveProperty("generate:hero-qr");
+  });
+
   it("builds an absolute onboarding URL from the request origin", () => {
     expect(
       getDemoOnboardingUrl("https://touriqr.vercel.app", "qr"),

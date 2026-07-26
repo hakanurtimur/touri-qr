@@ -4,8 +4,8 @@ const NETWORK_NODES = [
   {
     id: "kaleici",
     label: "Kaleiçi",
-    status: "live",
-    meta: "Canlı",
+    status: "ready",
+    meta: "Hazır pilot",
   },
   {
     id: "perge",
@@ -72,11 +72,13 @@ export function HeroSignalGraphic() {
       </ol>
 
       <div className={styles.handoff} data-hero-handoff>
-        <span className={styles.handoffLabel}>Kaleiçi · canlı erişim</span>
+        <span className={styles.handoffLabel}>Kaleiçi · hazır pilot</span>
         <span className={styles.qrTile}>
-          {/* Static generated SVG retains its exact module geometry. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/landing/hadrian-route-qr.svg" alt="" />
+          <img
+            src="/api/demo-qr"
+            alt="Kaleiçi misafir deneyimini açan demo QR kodu."
+          />
         </span>
         <span className={styles.handoffArrow} aria-hidden="true">
           <i />
@@ -92,7 +94,7 @@ export function HeroSignalGraphic() {
           <span className={styles.browserProducts}>
             <span>3B hikâye</span>
             <span>Kişisel rota</span>
-            <span>AI rehber</span>
+            <span>AI rota simülasyonu</span>
           </span>
         </span>
       </div>
@@ -111,7 +113,7 @@ export function HeroSignalGraphic() {
       </ol>
 
       <p className={styles.srOnly}>
-        Fiziksel duraktaki QR kod, TouriQR deneyimini telefon tarayıcısında açar.
+        Demo QR kodu, hazır Kaleiçi pilotunu telefon tarayıcısında açar.
       </p>
     </div>
   );

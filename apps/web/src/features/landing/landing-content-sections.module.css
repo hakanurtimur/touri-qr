@@ -139,6 +139,11 @@
 }
 
 .exchangeQr figcaption a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 4px;
   color: var(--content-ink);
   text-underline-offset: 3px;
 }

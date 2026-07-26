@@ -167,6 +167,17 @@ describe("LandingContentSections", () => {
     expect(baseRule).toMatch(/min-height:\s*44px/);
   });
 
+  it("gives the exchange QR fallback a 44px desktop target", () => {
+    const css = readStylesheet();
+    const fallback = getCssBlock(css, ".exchangeQr figcaption a");
+
+    expect(fallback).toMatch(/display:\s*inline-flex/);
+    expect(fallback).toMatch(/align-items:\s*center/);
+    expect(fallback).toMatch(/justify-content:\s*center/);
+    expect(fallback).toMatch(/min-height:\s*44px/);
+    expect(fallback).toMatch(/padding:/);
+  });
+
   it("styles the operator resolution as the causal line outcome", () => {
     const css = readStylesheet();
     const resolutionRule = getCssBlock(css, ".operatorResolution");

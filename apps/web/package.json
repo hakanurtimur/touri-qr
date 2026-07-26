@@ -8,7 +8,6 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "generate:hero-qr": "node scripts/generate-hero-qr.mjs",
     "check:glb": "node scripts/check-hadrian-glb.mjs"
   },
   "dependencies": {

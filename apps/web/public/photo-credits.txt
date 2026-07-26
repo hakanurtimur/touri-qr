@@ -1,0 +1,45 @@
+TouriQR landing photo credits
+
+Hadrian's Gate, Antalya
+Photo: Joe Wallace
+License: CC BY-SA 2.0
+Source: https://commons.wikimedia.org/wiki/File:Hadrian%27s_Gate.jpg
+License: https://creativecommons.org/licenses/by-sa/2.0/
+
+Perge nymphaeum, Antalya
+Photo: Saffron Blaze
+License: CC BY-SA 3.0
+Source: https://commons.wikimedia.org/wiki/File:Perge_nymphaeum.jpg
+License: https://creativecommons.org/licenses/by-sa/3.0/
+
+Termessos theater, Antalya
+Photo: Ingo Mehling
+License: CC BY-SA 3.0
+Source: https://commons.wikimedia.org/wiki/File:Termessos_-_Theater.jpg
+License: https://creativecommons.org/licenses/by-sa/3.0/
+
+Temple of Apollo, Side, Antalya
+Photo: Saffron Blaze
+License: CC BY-SA 3.0
+Source: https://commons.wikimedia.org/wiki/File:Antalya_Side_Apollo.jpg
+License: https://creativecommons.org/licenses/by-sa/3.0/
+
+Aerial View of the Antalya Coast
+Photo: Engin Akyurt
+License state on source: Free to use
+Source: https://www.pexels.com/photo/aerial-view-of-the-antalya-coast-20251333/
+
+Kaleiçi Harbor, Antalya
+Photo: Elaine Krige
+License: Pexels License
+Source: https://www.pexels.com/photo/scenic-view-of-kaleici-harbor-in-antalya-turkiye-35389856/
+License: https://www.pexels.com/license/
+Modifications: Cropped, resized, and encoded as AVIF/WebP.
+
+The responsive presentation crops the photographs to fit their containers.
+
+Temple of Apollo at sunset, Side, Antalya
+Photo: Ruby Ruby
+License: Pexels License
+Source: https://www.pexels.com/photo/the-temple-of-apollo-in-side-turkey-9023469/
+Modifications: Cropped to a 2400×1350 landscape composition beginning at y=1050; portrait composition retained; resized for responsive variants; encoded as AVIF and WebP. Destination previews were center-cropped to 240×150 and encoded as WebP.
