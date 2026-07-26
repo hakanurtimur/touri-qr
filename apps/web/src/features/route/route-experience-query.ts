@@ -27,9 +27,16 @@ function firstValue(value: string | string[] | undefined) {
   return Array.isArray(value) ? value[0] : value;
 }
 
-function parseBoolean(value: string | undefined, fallback: boolean) {
-  if (value === "true") return true;
-  if (value === "false") return false;
+function parseFoodInterest(value: string | undefined, fallback: boolean) {
+  if (value === "yes") return true;
+  if (value === "no") return false;
+
+  return fallback;
+}
+
+function parseReturnToHotel(value: string | undefined, fallback: boolean) {
+  if (value === "hotel") return true;
+  if (value === "none") return false;
 
   return fallback;
 }
@@ -53,12 +60,15 @@ export function parseRouteExperienceContext(
 
   return {
     mode: isExperienceMode(mode) ? mode : DEFAULT_ROUTE_EXPERIENCE_CONTEXT.mode,
-    foodInterest: parseBoolean(food, DEFAULT_ROUTE_EXPERIENCE_CONTEXT.foodInterest),
+    foodInterest: parseFoodInterest(
+      food,
+      DEFAULT_ROUTE_EXPERIENCE_CONTEXT.foodInterest,
+    ),
     budget: isExperienceBudget(budget)
       ? budget
       : DEFAULT_ROUTE_EXPERIENCE_CONTEXT.budget,
     from: from || DEFAULT_ROUTE_EXPERIENCE_CONTEXT.from,
-    returnToHotel: parseBoolean(
+    returnToHotel: parseReturnToHotel(
       returnToHotel,
       DEFAULT_ROUTE_EXPERIENCE_CONTEXT.returnToHotel,
     ),
@@ -70,9 +80,9 @@ export function serializeRouteExperienceContext(
 ) {
   return new URLSearchParams({
     mode: context.mode,
-    food: String(context.foodInterest),
+    food: context.foodInterest ? "yes" : "no",
     budget: context.budget,
     from: context.from,
-    return: String(context.returnToHotel),
+    return: context.returnToHotel ? "hotel" : "none",
   });
 }

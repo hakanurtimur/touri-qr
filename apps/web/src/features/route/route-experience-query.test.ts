@@ -33,6 +33,30 @@ describe("route experience query", () => {
     });
   });
 
+  it("parses the public yes and hotel tokens", () => {
+    expect(
+      parseRouteExperienceContext({ food: "yes", return: "hotel" }),
+    ).toMatchObject({ foodInterest: true, returnToHotel: true });
+  });
+
+  it("parses the public no and none tokens", () => {
+    expect(
+      parseRouteExperienceContext({ food: "no", return: "none" }),
+    ).toMatchObject({ foodInterest: false, returnToHotel: false });
+  });
+
+  it("serializes true preferences as the public yes and hotel tokens", () => {
+    expect(
+      serializeRouteExperienceContext({
+        mode: "3d",
+        foodInterest: true,
+        budget: "balanced",
+        from: "demo-hotel",
+        returnToHotel: true,
+      }).toString(),
+    ).toContain("food=yes&budget=balanced&from=demo-hotel&return=hotel");
+  });
+
   it("serializes exactly the stable public route keys", () => {
     expect(
       serializeRouteExperienceContext({
@@ -43,7 +67,7 @@ describe("route experience query", () => {
         returnToHotel: false,
       }).toString(),
     ).toBe(
-      "mode=simple&food=false&budget=comfortable&from=kaleici-hotel&return=false",
+      "mode=simple&food=no&budget=comfortable&from=kaleici-hotel&return=none",
     );
   });
 });
