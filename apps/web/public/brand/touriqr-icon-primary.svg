@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="160" viewBox="0 0 128 160" role="img" aria-label="Icon / Primary">
+  <title>Icon / Primary</title>
+  <g transform="translate(0 0) scale(1)"><path d="M64 8C34.2 8 10 32.2 10 62c0 39.5 54 80 54 80s54-40.5 54-80C118 32.2 93.8 8 64 8Z" stroke="#EB3852" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M40 46V32h14M74 32h14v14M40 76v14h14" stroke="#111820" stroke-width="8" stroke-linejoin="round" stroke-linecap="butt" fill="none"/><rect x="76" y="70" width="20" height="20" rx="3.5" fill="#EB3852"/><rect x="62" y="81" width="6" height="9" rx="2.5" fill="#111820"/><path d="M18 151H110" stroke="#EB3852" stroke-width="9" stroke-linecap="round"/></g>
+</svg>

@@ -1,4 +1,11 @@
 :root {
+  --tq-ink: #071a20;
+  --tq-limestone: #f7f3ea;
+  --tq-coral: #eb3852;
+  --tq-sea: #0a6f74;
+  --tq-cyan: #67e8f9;
+  --tq-gold: #d9a94e;
+  --tq-focus: #67e8f9;
   --night: #081018;
   --night-raised: #101b26;
   --ink: #f6f0e5;
@@ -47,8 +54,14 @@ button {
 }
 
 :where(a, button):focus-visible {
-  outline: 3px solid var(--cyan);
+  outline: 3px solid var(--tq-focus);
   outline-offset: 4px;
+}
+
+img[data-touriqr-logo] {
+  display: block;
+  min-width: 120px;
+  height: auto;
 }
 
 .experience-shell {
