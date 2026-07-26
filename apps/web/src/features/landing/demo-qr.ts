@@ -2,6 +2,31 @@ import QRCode from "qrcode";
 
 export type DemoOnboardingSource = "landing" | "qr";
 
+type PublicOriginInput = {
+  forwardedHost?: string | null;
+  forwardedProto?: string | null;
+  requestOrigin: string;
+};
+
+export function getPublicOrigin({
+  forwardedHost,
+  forwardedProto,
+  requestOrigin,
+}: PublicOriginInput) {
+  const host = forwardedHost?.split(",")[0]?.trim();
+
+  if (!host) {
+    return requestOrigin;
+  }
+
+  const protocol =
+    forwardedProto?.split(",")[0]?.trim().toLowerCase() === "http"
+      ? "http"
+      : "https";
+
+  return new URL(`${protocol}://${host}`).origin;
+}
+
 export function getDemoOnboardingUrl(
   origin: string,
   source: DemoOnboardingSource,

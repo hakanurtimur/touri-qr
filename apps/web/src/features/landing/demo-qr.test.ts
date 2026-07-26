@@ -4,7 +4,7 @@ import QRCode from "qrcode";
 import { NextRequest } from "next/server";
 import { describe, expect, it, vi } from "vitest";
 import { GET } from "../../app/api/demo-qr/route";
-import { getDemoOnboardingUrl } from "./demo-qr";
+import { getDemoOnboardingUrl, getPublicOrigin } from "./demo-qr";
 
 vi.mock("qrcode", () => ({
   default: {
@@ -32,6 +32,32 @@ describe("demo QR", () => {
       getDemoOnboardingUrl("https://touriqr.vercel.app", "qr"),
     ).toBe(
       "https://touriqr.vercel.app/hotel/demo-hotel/plan?source=qr",
+    );
+  });
+
+  it("uses the public proxy origin when the runtime request URL is localhost", () => {
+    expect(
+      getPublicOrigin({
+        forwardedHost: "touri-qr.vercel.app",
+        forwardedProto: "https",
+        requestOrigin: "http://localhost:3000",
+      }),
+    ).toBe("https://touri-qr.vercel.app");
+  });
+
+  it("encodes the Vercel public host instead of its localhost runtime origin", async () => {
+    await GET(
+      new NextRequest("http://localhost:3000/api/demo-qr", {
+        headers: {
+          "x-forwarded-host": "touri-qr.vercel.app",
+          "x-forwarded-proto": "https",
+        },
+      }),
+    );
+
+    expect(QRCode.toString).toHaveBeenLastCalledWith(
+      "https://touri-qr.vercel.app/hotel/demo-hotel/plan?source=qr",
+      expect.any(Object),
     );
   });
 
