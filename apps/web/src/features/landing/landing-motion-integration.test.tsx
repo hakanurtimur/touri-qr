@@ -2,7 +2,7 @@
 
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { act, useLayoutEffect, useRef, type RefObject } from "react";
+import { act, useLayoutEffect, useRef } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -194,20 +194,14 @@ vi.mock("gsap/ScrollTrigger", () => ({
 import { useHeroScroll } from "./useHeroScroll";
 
 const landingStyles = readFileSync(
-  resolve(process.cwd(), "src/features/landing/landing.module.css"),
+  resolve(process.cwd(), "src/features/landing/landing-shell.module.css"),
   "utf8",
 );
 
-function HookHarness({
-  invalidateRef,
-  progressRef,
-}: {
-  invalidateRef: RefObject<() => void>;
-  progressRef: RefObject<number>;
-}) {
+function HookHarness() {
   const boundaryRef = useRef<HTMLDivElement>(null);
 
-  useHeroScroll({ boundaryRef, invalidateRef, progressRef });
+  useHeroScroll({ boundaryRef });
 
   return <div data-hook-boundary ref={boundaryRef} />;
 }
@@ -219,6 +213,7 @@ function installLandingDom(pathLengths = [620, 161, 162, 163]) {
       <section data-hero-stage data-motion-section="hero">
         <div data-hero-copy></div>
         <div data-hero-pilot-signal></div>
+        <div data-hero-visual></div>
         <div id="hook-root"></div>
       </section>
       <section data-motion-section="routes">
@@ -256,33 +251,19 @@ function installLandingDom(pathLengths = [620, 161, 162, 163]) {
   };
 }
 
-async function mountHook({
-  invalidate = vi.fn<() => void>(),
-  progressRef = { current: 0 },
-}: {
-  invalidate?: ReturnType<typeof vi.fn<() => void>>;
-  progressRef?: { current: number };
-} = {}) {
+async function mountHook() {
   const dom = installLandingDom();
-  const invalidateRef = { current: invalidate };
   let root: Root | undefined;
 
   expect(dom.mountNode).not.toBeNull();
 
   await act(async () => {
     root = createRoot(dom.mountNode as HTMLElement);
-    root.render(
-      <HookHarness
-        invalidateRef={invalidateRef}
-        progressRef={progressRef}
-      />,
-    );
+    root.render(<HookHarness />);
   });
 
   return {
     ...dom,
-    invalidate,
-    progressRef,
     unmount: async () => {
       await act(async () => root?.unmount());
     },
@@ -308,24 +289,33 @@ describe("landing motion integration", () => {
     document.body.innerHTML = "";
   });
 
-  it("mounts one pinned desktop hero and one unpinned scrubbed route timeline", async () => {
+  it("leaves hero progress to the native controller while preserving the route timeline", async () => {
     const harness = await mountHook();
     const motionTimelines = motionFakes.timelines.filter(
       (timeline) => timeline.config.scrollTrigger,
-    );
-    const heroTimeline = motionTimelines.find(
-      (timeline) => timeline.config.scrollTrigger?.pin,
     );
     const routeTimeline = motionTimelines.find(
       (timeline) =>
         timeline.config.scrollTrigger?.trigger?.hasAttribute("data-route-path"),
     );
 
-    expect(motionTimelines).toHaveLength(2);
-    expect(heroTimeline?.config.scrollTrigger).toMatchObject({
-      pin: true,
-      scrub: 0.9,
-    });
+    expect(motionTimelines).toHaveLength(1);
+    expect(
+      motionTimelines.some(
+        (timeline) =>
+          timeline.config.scrollTrigger?.trigger?.matches("[data-hero-stage]") &&
+          (timeline.config.scrollTrigger?.pin ||
+            timeline.config.scrollTrigger?.scrub !== undefined),
+      ),
+    ).toBe(false);
+    expect(
+      motionFakes.scrollTrigger.create.mock.calls.some(
+        ([config]) =>
+          (config as { trigger?: Element }).trigger?.matches(
+            "[data-hero-stage]",
+          ),
+      ),
+    ).toBe(false);
     expect(routeTimeline?.config.scrollTrigger).toMatchObject({
       pin: false,
       scrub: 0.9,
@@ -343,13 +333,6 @@ describe("landing motion integration", () => {
       "163",
     ]);
 
-    expect(heroTimeline).toBeDefined();
-    heroTimeline!.progressValue = 0.5;
-    heroTimeline!.config.onUpdate?.();
-
-    expect(harness.progressRef.current).toBe(0.5);
-    expect(harness.invalidate).toHaveBeenCalled();
-
     await harness.unmount();
 
     expect(motionFakes.mediaInstances[0]?.revert).toHaveBeenCalledOnce();
@@ -366,38 +349,20 @@ describe("landing motion integration", () => {
     motionFakes.state.reduced = true;
     const dom = installLandingDom();
 
-    dom.copy?.style.setProperty("opacity", "0.2");
-    dom.copy?.style.setProperty("transform", "translateY(10px)");
-    dom.pilot?.style.setProperty("transform", "translateY(14px)");
-
-    const invalidate = vi.fn<() => void>();
-    const progressRef = { current: 0 };
-    const invalidateRef = { current: invalidate };
     let root: Root | undefined;
 
     await act(async () => {
       root = createRoot(dom.mountNode as HTMLElement);
-      root.render(
-        <HookHarness
-          invalidateRef={invalidateRef}
-          progressRef={progressRef}
-        />,
-      );
+      root.render(<HookHarness />);
     });
 
     expect(motionFakes.timelines).toHaveLength(0);
-    expect(progressRef.current).toBe(1);
-    expect(invalidate).toHaveBeenCalled();
     expect(dom.paths.map((path) => path.style.strokeDashoffset)).toEqual([
       "0",
       "0",
       "0",
       "0",
     ]);
-    expect(dom.copy?.style.opacity).toBe("");
-    expect(dom.copy?.style.transform).toBe("");
-    expect(dom.pilot?.style.transform).toBe("");
-
     await act(async () => root?.unmount());
 
     expect(motionFakes.mediaInstances[0]?.revert).toHaveBeenCalledOnce();

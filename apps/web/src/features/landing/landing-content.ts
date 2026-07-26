@@ -21,17 +21,69 @@ export interface PilotStop {
   readonly description: string;
 }
 
-export interface LandingCopy {
-  readonly headline: string;
-  readonly supportingPromise: string;
-  readonly pilotLabel: string;
-  readonly platformStatement: string;
-  readonly primaryCta: string;
-  readonly secondaryCta: string;
-  readonly flow: readonly [string, string, string];
-  readonly operatorCapability: string;
-  readonly closing: string;
-}
+export const LANDING_EXCHANGE = {
+  title: "Misafir için sürtünmesiz. İşletme için karar bağlamı.",
+  introduction:
+    "Misafir hesap ve uygulama olmadan tercihine göre keşfeder; işletme anonim deney sinyallerini somut bir sonraki adıma dönüştürür.",
+  visitor: {
+    title: "Misafir için",
+    description:
+      "Hesap ve uygulama gerektirmeden, tercihe göre ilerleyen sade keşif.",
+  },
+  business: {
+    title: "İşletme için",
+    description:
+      "Anonim deney sinyalleri ve somut bir sonraki adım için okunabilir karar bağlamı.",
+  },
+} as const;
+
+export const LANDING_FLOW = [
+  {
+    label: "Okut",
+    description: "Temas noktasındaki QR işaretiyle deneyimi tarayıcıda aç.",
+  },
+  {
+    label: "Keşfet",
+    description:
+      "İlgine ve zamanına uygun rotayı seç; duraklar arasında kendi ritminde ilerle.",
+  },
+  {
+    label: "İstersen derinleş",
+    description:
+      "Seçili duraklarda 3B anlatıyı aç; istemezsen rotana kesintisiz devam et.",
+  },
+] as const;
+
+export const OPERATOR_SIGNALS = [
+  "Tarama sinyalleri",
+  "Rota başlangıçları",
+  "Durak etkileşimi",
+  "Tamamlanma",
+] as const;
+
+export const LANDING_SECTION_COPY = {
+  routesTitle: "Üç niyet, tek hazır deneyim.",
+  atlasTitle: "Kaleiçi’nde altı 3B durak hazır.",
+  atlasLead:
+    "Hazır Kaleiçi pilotundaki altı durağı rota kanıtı olarak inceleyin; 3B anlatı misafir isterse açılır.",
+  atlasModelStatus: "Hazır pilot · 3B durak",
+  atlasCta: "Kaleiçi misafir deneyimini aç",
+  operatorTitle: "Kişisel profil değil, anonim karar bağlamı.",
+  operatorLead:
+    "TouriQR, hesabı olmayan ziyaretçinin hareketini kişisel profillere dönüştürmeden; temas noktası, rota başlangıcı, durak etkileşimi ve yolculuk devamlılığı üzerinden okunabilir sinyallere çevirir.",
+  operatorResolution:
+    "Anonim sinyaller mekâna geri döner; anlatı ve rota, ziyaretçinin ilgisine daha iyi karşılık verecek şekilde gelişir.",
+  operatorCta: "Karar merkezini incele",
+  operatorCtaHref: "/dashboard/demo-hotel",
+  closingStatement: "Antalya için tasarlandı. Kaleiçi’nde hazır.",
+  primaryCta: "Demo Admin Dashboardu",
+  primaryCtaHref: "/dashboard/demo-hotel",
+  secondaryCta: "Kaleiçi misafir deneyimini aç",
+  secondaryCtaHref: "/hotel/demo-hotel/plan?source=landing",
+  footerPhotoCreditsLabel: "Fotoğraf kredileri",
+  footerPilotNote:
+    "Demo veri · Kaleiçi hazır pilot · Diğer Antalya deneyimleri planlanıyor.",
+} as const;
 
 export const LANDING_ROUTES: readonly LandingRoute[] = [
   {
@@ -85,29 +137,13 @@ export const PILOT_STOPS: readonly PilotStop[] = [
   {
     id: "yivli-minaret",
     name: "Yivli Minare",
-    status: "expansion",
-    description: "Platformun genişleyen içerik rotasında.",
+    status: "model-ready",
+    description: "Selçuklu katmanının kent silüetine bıraktığı güçlü iz.",
   },
   {
     id: "old-marina",
     name: "Eski Marina",
-    status: "expansion",
-    description: "Platformun genişleyen içerik rotasında.",
+    status: "model-ready",
+    description: "Taş sokakların Akdeniz'le buluştuğu gün batımı durağı.",
   },
 ] as const;
-
-export const LANDING_COPY: LandingCopy = {
-  headline: "Antalya'yı okut. Hikâyenin içine gir.",
-  supportingPromise:
-    "QR noktaları tarayıcıda, hesap oluşturmadan açılan 3B hikâyeleri ve seçilmiş rotaları bir araya getirir.",
-  pilotLabel: "İlk canlı deneyim: Kaleiçi",
-  platformStatement:
-    "Kaleiçi, TouriQR'ın sınırı değil; Antalya boyunca büyüyebilen deneyim katmanının ilk canlı kanıtı.",
-  primaryCta: "Rotayı keşfet",
-  secondaryCta: "Nasıl çalışır?",
-  flow: ["Okut", "Keşfet", "Devam et"],
-  operatorCapability:
-    "TouriQR, ziyaretçi hesap açmadan tarama olaylarını, rota başlangıçlarını, durak etkileşimini ve tamamlanmayı anonim olarak anlamaya yardımcı olur.",
-  closing:
-    "Antalya'nın hikâyeleri tek bir durakta bitmez. İlk deneyim Kaleiçi'nde seni bekliyor.",
-};
