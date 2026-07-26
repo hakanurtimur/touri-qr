@@ -4,6 +4,7 @@ import {
   canContinue,
   initialOnboardingState,
   onboardingReducer,
+  type OnboardingState,
 } from "./onboarding-machine";
 
 describe("onboardingReducer", () => {
@@ -24,7 +25,7 @@ describe("onboardingReducer", () => {
   });
 
   it("moves forward once companion and time are selected", () => {
-    let state = {
+    let state: OnboardingState = {
       ...initialOnboardingState,
       screen: 1 as const,
     };

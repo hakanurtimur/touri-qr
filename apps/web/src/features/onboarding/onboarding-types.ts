@@ -4,6 +4,8 @@ import type {
 } from "../route/route-content";
 import type { ExperienceMode } from "../route/route-experience-query";
 
+export type { ExperienceMode } from "../route/route-experience-query";
+
 export type Companion = "solo" | "partner" | "family" | "friends";
 export type AvailableTime =
   | "two-three-hours"
